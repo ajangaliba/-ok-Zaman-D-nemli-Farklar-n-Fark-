@@ -1,0 +1,1022 @@
+---
+title: "Çok Zaman Dönemli Farkların Farkı"
+author: "Aslıhan Ç."
+date: "`r Sys.Date()`" 
+bibliography: references.bib
+csl: apa.csl
+---
+
+---
+title: "Çok Zaman Dönemli Farkların Farkı"
+author: "Aslıhan Ç."
+date: "`r Sys.Date()`"
+output: 
+  word_document:
+    reference_doc: "template.docx"
+bibliography: references.bib
+csl: apa.csl
+---
+
+# Çok Zaman Dönemli Farkların Farkı
+
+Devlet müdahalelerinin etkilerini ölçmek amacıyla genellikle *Farkların Farkı (DiD)* yöntemi kullanılır. Bu yöntemde, uygulanan devlet yardımı gibi bir müdahale ya da politikanın nedensel etkisinin tahmininde, müdahale ve kontrol grubundan oluşan iki grup ve müdahale öncesi ve sonrasını ifade eden iki zaman dönemi kullanılır. Karşılaştırma amacıyla seçilen grupların müdahale olmasaydı zaman içindeki değişiminin aynı olacağını ileri süren paralel trendler varsayımın sağlanıp sağlanmadığının tespiti önem taşır. 
+
+Geleneksel DiD yöntemi, iki grup (müdahale ve kontrol) ve iki zaman dönemi (müdahale öncesi ve sonrası) kullanarak bir politikanın nedensel etkisini tahmin eder. Matematiksel olarak şu şekilde ifade edilir:
+
+$Y_{it} = \alpha + \beta (T_i \cdot P_t) + \gamma T_i + \delta P_t + \epsilon_{it}$
+
+Bu ifadede;
+
+$Y_{it}$: Birim $i$'nin zaman $t$'deki sonucunu,
+
+$T_i$: Müdahale alma durumunu (1: müdahale grubu, 0: kontrol grubu),
+
+$P_t$: Zamanın ne olduğunu (1: müdahale sonrası, 0: müdahale öncesi),
+
+$\beta$: Müdahalenin etkisini (ortalama müdahale etkisi, ATT),
+
+$\epsilon_{it}$: Hata terimini
+
+temsil etmektedir.
+
+Farkların farkı (DiD) yöntemi, bir müdahalenin etkisini değerlendirmek için müdahale grubunun müdahale sonrası sonuç değişimini, kontrol grubunun sonuç değişimiyle karşılaştırarak $\beta$ parametresini tahmin eder. Örneğin, kırsal kalkınmayı teşvik amacıyla devlet yardımı alan kırsal bölgelerdeki firmaların yatırım miktarındaki değişim, benzer sosyo-ekonomik özelliklere sahip ancak yardım almayan bölgelerdeki firmaların yatırım miktarlarında meydana gelen değişimle karşılaştırılabilir. Bu yöntem, müdahalenin (örneğin, devlet yardımı) nedensel etkisini izole etmeyi amaçlamaktadır.
+
+## Geleneksel Farkların Farkı (DiD) Yöntemi
+
+Geleneksel DiD yöntemi, yalnızca iki zaman dönemi (müdahale öncesi ve sonrası) ve sabit müdahale zamanlaması gibi sınırlamalara sahiptir. Bu sınırlamalar, özellikle karmaşık veri yapılarında (örneğin, farklı zamanlarda müdahale alan birimler veya bölgesel şoklar) yanlı tahminlere yol açabilir. Örneğin, depremden etkilenen Hatay ilinde uygulanan bir devlet yardımı programının etkisini değerlendirmek için, benzer sosyo-ekonomik özelliklere sahip ancak depremden etkilenmeyen iller (örneğin, Konya veya Kayseri) kontrol grubu olarak seçilebilir. Ancak, depremin neden olduğu üretim kesintileri, altyapı hasarı ve iş gücü kaybı gibi bölgesel şoklar, yardımın etkisini doğrudan etkileyebilir ve paralel trend varsayımını (common trends assumption) bozabilir. Bu tür şoklar, yalnızca deprem yılında değil, takip eden yıllarda da ekonomik durgunluk gibi uzun vadeli etkiler yaratabilir ve bu durum seri korelasyon sorununa yol açar. Geleneksel iki zamanlı DiD modelleri, bu tür seri korelasyonlu şokları yeterince hesaba katamayabilir. [@inbook]
+
+Özetle, geleneksel DiD’in sınırlamaları şunlardır:
+
+**Tek Zamanlı Müdahale:** Tüm birimler aynı dönemde müdahale alır.
+
+**Paralel Eğilimler Varsayımı:** Müdahale olmasaydı, grupların sonuçlarının benzer bir trend izleyeceği varsayılır. Bu varsayım, dışsal şoklar (örneğin, deprem, pandemi) nedeniyle bozulabilir.
+
+**Seri Korelasyon:** Uzun vadeli etkiler veya bölgesel şoklar hesaba katılamaz.
+
+## Çok Dönemli DiD Yöntemi
+
+Çoklu zaman dönemli DiD yöntemleri, bu sorunları aşmada önemli bir çözüm sunar. Birden fazla zaman dilimi (örneğin, deprem öncesi 2020-2022 ve sonrası 2023-2024 yılları) kullanılarak, müdahale ve kontrol gruplarının geçmiş eğilimleri daha iyi kontrol edilebilir. Bu yaklaşım, deprem veya COVID-19 gibi zamana veya mekana özgü şokların etkisini zaman içinde dengeleyerek daha sağlam tahminler sağlamaktadır. Ayrıca, çoklu zaman dönemleri, seri korelasyonun varlığını modelleyerek (örneğin, il-yıl düzeyinde kümelenmiş standart hatalar kullanılarak) daha güvenilir nedensel çıkarımlar yapılmasına olanak tanımaktadır. [@inbook]
+
+Çoklu zaman dilimlerinde farkların farkları (DiD) yöntemi, müdahale öncesi ve sonrası dönemlere ait verileri uzun bir zaman aralığında toplayarak analiz eden ve zaman serileriyle yakından ilişkili bir ekonometrik yaklaşımdır. Zaman serileri, bir değişkenin farklı zaman noktalarındaki gözlemlerini temsil eden veri kümeleridir ve bu veriler günlük, aylık, çeyreklik veya yıllık bazda toplanabilmektedir. [@DAMODAR] Çoklu zaman dilimlerinde DiD, bir veya daha fazla değişkenin zaman içindeki değişimini izleyerek, müdahalenin uzun vadeli ve dinamik etkilerini değerlendirme imkanı sunmaktadır. Bu yöntem, uzunlamasına (longitudinal) verilerden faydalanarak müdahalenin zaman içindeki etkilerini analiz etme konusunda geleneksel DiD yöntemine kıyasla önemli avantajlar sağlamaktadır.
+
+Geleneksel DiD yöntemi, yalnızca tek bir müdahale öncesi ve sonrası dönemi dikkate alarak paralel eğilimler varsayımının (common trends assumption) geçerliliğini test etmeyi zorlaştırmaktadır. Bu tasarım, müdahalenin zaman içindeki dinamik etkilerini veya politikaların sürdürülebilirliğine ilişkin bilgileri yeterince ortaya koyamamaktadır. Ayrıca, farklı zamanlarda müdahaleden etkilenen birimleri analize dahil etmek mümkün değildir ve pandemi, ekonomik kriz veya doğal afetler gibi dışsal şoklar tahminlerde yanlılıklara yol açabilmektedir. [@inbook] Buna karşılık, çoklu zaman dilimlerinde DiD yöntemi, birden fazla zaman dönemini kapsayan verilerle çalışarak şu avantajları sunmaktadır:
+
+**1. Paralel Eğilimler Varsayımının Test Edilmesi:** Çoklu zaman dönemleri, müdahale öncesi dönemlerde müdahale ve kontrol gruplarının eğilimlerinin paralel olup olmadığını değerlendirme imkanı sağlamaktadır, böylece varsayımın geçerliliği daha iyi test edilebilmektedir.
+
+**2. Dinamik Etkilerin Analizi:** Müdahalenin etkisinin zaman içinde nasıl değiştiği (örneğin, kısa vadeli ve uzun vadeli etkiler) modellenebilmektedir.
+
+**3. Farklı Zamanlarda Müdahale:** Farklı birimlerin farklı zamanlarda müdahaleye maruz kaldığı durumlar (örneğin, kademeli olarak uygulanan politikalar) analize dahil edilebilmektedir.
+
+**4. Dışsal Şokların Kontrolü:** Pandemi, ekonomik kriz veya deprem gibi zamana veya mekana özgü şokların etkisi, daha fazla zaman dilimi kullanılarak dengelebilmektedir ve seri korelasyon hesaba katılarak daha sağlam tahminler elde edilebilmektedir.
+
+Yukarıda sayılı avantajlar, çoklu zaman dilimlerinde DiD yöntemini, devlet müdahalelerinin veya politikaların etkilerini değerlendirmede daha esnek ve güvenilir bir araç haline getirmektedir.
+
+Zaman serilerinin kullanımı, gözlem birimlerinin (birey, grup, şehir, firma gibi) zaman içindeki değişimlerini bir araya getirerek müdahalenin uzun vadeli etkilerini inceleme imkanı sunar. Örneğin, bir devlet yardımının uygulanmasından hemen sonraki etkilerinin yanı sıra, takip eden yıllarda devam eden etkiler de analiz edilebilir. Çoklu zaman dilimlerinde DiD, uzun bir zaman aralığını kapsayan verilerle grupların eğilimlerini daha iyi karşılaştırır, müdahalenin zaman içindeki dinamik etkilerini gözlemler ve farklı zamanlarda uygulanan politikaları değerlendirmede esneklik sağlar. Örneğin, negatif bir dışsallığı azaltmak amacıyla enerji tüketimini artırmayı hedefleyen bir devlet yardımının ilk yıldaki etkisi ile sonraki yıllardaki etkileri karşılaştırılabilir. Ayrıca, daha büyük bir örneklemle çalışarak istatistiksel gücü artırır ve dışsal şokların (örneğin, deprem veya pandemi) uzun vadeli etkilerinden kaynaklanan yanlılıkları azaltır. [@inbook]
+
+Tarihsel olarak, çoklu zaman dilimlerinde DiD yönteminin temelleri, uzunlamasına (longitudinal) verilerin kullanıldığı erken çalışmalarda atılmıştır. Örneğin, Ashenfelter (1978), The Review of Economics and Statistics dergisinde yayımlanan Estimating the Effect of Training Programs on Earnings başlıklı makalesinde, 1960'ların sonu ve 1970'lerin başında ABD'de uygulanan işgücü eğitim programlarının etkilerini incelemiştir. Bu çalışma, programa katılan bireylerin kazançlarını, katılmayan benzer bireylerin kazançlarıyla karşılaştırmış ve sistematik farklılıkları kontrol etmek için bir kontrol grubu oluşturmuştur. Eğitim programlarının katılımcıların kazançlarını artırdığı sonucuna ulaşılmış, ancak bu çalışma geleneksel bir öncesi-sonrası karşılaştırmasına dayanmış ve paralel eğilimler varsayımını açıkça test etmemiştir. [@ASHENFELTER]
+
+İlerleyen yıllarda, Ashenfelter ve Card (1985), yine The Review of Economics and Statistics dergisinde yayımlanan Using the Longitudinal Structure of Earnings to Estimate the Effect of Training Programs başlıklı makalesinde, işgücü eğitim programlarının etkilerini daha uzun bir zaman diliminde incelemiştir. Sabit etkiler (fixed effects) modeli kullanılarak, bireylerin gözlemlenemeyen ve zamanla değişmeyen özellikleri kontrol altına alınmış, böylece eğitimin kazançlar üzerindeki etkisi daha doğru bir şekilde tahmin edilmiştir. Bu çalışma, bireylerin kendi içindeki değişimlere odaklanarak, eğitim öncesi ve sonrası kazanç farklarını analiz etmiş ve eğitimin etkisinin katılımcıların önceki iş deneyimi veya eğitim seviyesi gibi özelliklerden etkilendiğini göstermiştir. [@ASHENFELTERCARD] Her ne kadar bu çalışma doğrudan DiD yöntemini kullanmasa da, longitudinal verilerin kullanımı, çoklu zaman dilimlerinde DiD yönteminin gelişimine zemin hazırlamıştır.
+
+Çoklu zaman dilimlerinde DiD yönteminin açık bir uygulaması, Jacobson, LaLonde ve Sullivan (1993) tarafından The American Economic Review dergisinde yayımlanan Earnings Losses of Displaced Workers başlıklı makalesinde görülmektedir. Pennsylvania'daki idari verilerden yararlanılarak, işten çıkarılan çalışanların kazanç kayıpları çeyreklik verilerle analiz edilmiştir. Çoklu zaman dilimlerinde DiD yöntemi, işten çıkarma öncesi ve sonrası dönemlerde müdahale ve kontrol gruplarının kazançlarını karşılaştırmış ve paralel eğilimler varsayımını birden fazla dönemle test ederek daha sağlam sonuçlar elde etmiştir. Müdahalenin zamanla değişen etkileri, kukla değişkenler kullanılarak modellenmiş ve kazanç kayıplarının dinamik yapısı ortaya konmuştur. [@JACOBSON]
+
+### Sabit Etkiler, Heterojen Etkiler ve CSDID
+
+Geleneksel Farkların Farkları (DiD) yöntemi, sabit etkiler (fixed effects) modelleriyle sıkça ilişkilendirilir. Sabit etkiler, birimlere (örneğin, bireyler, firmalar veya bölgeler) özgü, zamanla değişmeyen gözlemlenemeyen özellikleri kontrol etmek için kullanılır. Bir şehrin tarımsal verimliliği, bireysel yetenek, firma kültürü gibi her birimin kendine özgü, zamanla değişmeyen özelliklerine sabit etkiler denir ve bu özellikler modellenerek bağımlı değişken üzerindeki etkileri izole edilir. Çoklu zaman dönemli DiD yöntemleri, bu sabit etkileri daha esnek bir şekilde ele alarak, özellikle değişken müdahale zamanlaması (staggered treatment timing) içeren durumlarda daha sağlam tahminler sunar.
+
+Sabit etkiler modeli, birim ve zaman etkilerini kullanılarak basit DiD modelini genişletir ve genellikle şu şekilde ifade edilir:
+
+$Y_{it} = \alpha_i + \lambda_t + \beta D_{it} + \epsilon_{it}$
+
+$Y_{it}$: Birim \$i\$'nin zaman \$t\$'deki bağımlı değişkeni.
+
+$\alpha_i$: Birime özgü sabit etkiler.
+
+$\lambda_t$: Zamana özgü sabit etkiler.
+
+$D_{it}$: Müdahale alma durumu (1 = müdahale aldı, 0 = almadı).
+
+$\beta$: Müdahale etkisi (ATT).
+
+Bu model, iki yönlü sabit etkiler (two-way fixed effects, TWFE) olarak bilinir ve geleneksel DiD analizlerinde yaygın olarak kullanılır. Bu model birimlerin ve zaman dönemlerinin müdahale etkisini birleştirerek tek bir $\beta$ tahmini üretir. Ancak, Callaway ve Sant'Anna (2021) tarafından vurgulandığı üzere, TWFE modelleri, farklı zamanlarda, farklı yerlerde müdahale alan birimler (staggered adoption) söz konusu olduğunda negatif ağırlık sorunu (negative weighting problem) ve yasak karşılaştırmalar (forbidden comparisons) gibi problemlere yol açabilir. Örneğin, zaten müdahale almış birimler, kontrol grubu olarak kullanıldığında, tahminlerde yanlılığa neden olabilir. Negatif ağırlık sorunu, TWFE modelinde bazı birimlerin veya zaman dönemlerinin müdahale etkisinin tahmininde negatif ağırlıklar alması durumu ortaya çıkabilir. Negatif ağırlıklar, tahmin edilen müdahale etkisinin yanlış ya da yanıltıcı olmasına neden olabilir çünkü bazı karşılaştırmalar kademeli müdahale alma durumlarında mantıksız veya "yasak" duruma gelir. Çoklu zaman dönemli DiD, bu sorunları çözmek için "temiz" kontrol grupları (henüz müdahale almamış veya hiç almayacak birimler) kullanır ve grup-zaman bazında müdahale etkilerini ((ATT(g,t))) ayrı ayrı tahmin eder. [@CALLAWAY2021200]
+
+**Heterojen etkiler**, müdahalenin farklı gruplar veya zaman dönemleri için farklı sonuçlar doğurduğunu ifade eder. Örneğin, bir devlet yardımının kırsal bölgelerdeki küçük firmalar üzerindeki etkisi, büyük firmalara kıyasla farklı olabilir. Çoklu zaman dönemli DiD, bu heterojenliği analiz etmek için güçlü bir araçtır. Callaway ve Sant'Anna (2021), grup-zaman müdahale etkilerinin ATT(g,t) tahmin edilmesiyle, müdahalenin farklı zamanlarda veya farklı birimler için nasıl değiştiğini incelemeyi mümkün kılar.
+
+### CSDID : Çok Zaman Dönemli Farkların Farkının Uygulanması
+
+CSDID, Callaway ve Sant'Anna'nın (2021) çoklu zaman dönemli Difference-in-Differences (DiD) yöntemini uygulamak için geliştirilmiş bir Stata modülüdür. Rios-Avila, Callaway ve Sant'Anna (2023) tarafından tanıtılan bu yöntem, karmaşık veri yapılarında grup-zaman müdahale etkilerini $ATT(g,t)$ hesaplamayı kolaylaştırır. CSDID, farklı müdahale zamanlamalarını (staggered adoption), heterojen etkileri ve koşullu paralel trendler varsayımını destekler. Ayrıca, dinamik etkileri (müdahale sonrası dönemlere göre etkiler) ve grup bazlı etkileri analiz etme imkanı sunar. CSDID'nin kullanıcı dostu arayüzü, uygulayıcıların karmaşık ekonometrik modelleri hızlıca uygulamasına olanak tanır [@RİOS]. Ancak, bu yöntem R'de "did" paketi kullanılarak da uygulanabilir ve aşağıda bu bağlamda açıklanacaktır.
+
+#### CSDID'in Matematiksel Temeli
+
+CSDID Callaway ve Sant'anna'nın (2021) çok zaman dönemli DiD yöntemini uygulamak için geliştirilmiş bir Stata modülüdür ve Rios- Avila, Callaway ve Sant'Anna (2023) tarafından tanıtılmıştır. KArmaşık veri yapılarında grup-zaman müdahale etkilerini (ATT(g,t)) hesaplamayı kolaylaştırır.[@RİOS] CSDID'in temel özellikleri şunlardır:
+
+1.  Farklı müdahale zamanlamalarını destekleme: Farklı zamanlarda müdahale alan birimlerin (staggered adoption) bulunduğu durumlarda (örneğin 2018'de yardım alan ileer ile 2020'de yardım alan iller), grup-zaman müdahale etkilerini doğru bir şekilde tahmin eder.
+
+2.  Heterojen etkilerin analizi: Müdahale etkilerinin farklı gruplar ve zaman dönemleri için nasıl değiştiğini incelemeye olanak tanır.
+
+3.  Koşullu paralel trendler varsayımı: Paralel trendler varsayımına göre müdahale olmasaydı, müdahale ve kontrol grupları, bazı özellikler (örneğin, nüfus veya gelir) dikkate alındığında, zaman içinde benzer değişimle gösterirdi. Kovaryetler (bir istatistiksel modelde bağımlı değişkeni etkileyebilecek kontrol edilmesi gereken açıklayıcı değişkenlerdir, ekonometride genellikle gözlemlenen özellikleri temsil eder; örneğin yaş, gelir eğitim seviyesi vb.) dikkate alındığında paralel trendler varsayımını destekler, böylece daha gerçekçi analizler sağlar.
+
+4.  Dinamik etkilerin hesaplanması: Müdahale sonrası dönemlere göre etkileri analiz eder. (1 yıl sonrası, 2 yıl sonrası gibi)
+
+5.  Grup bazlı etkilerin analizi: Farklı müdahale zamanlarına sahip gruplar için ayrı ayrı tadavi etkilerini hesaplar.
+
+6.  Kullanıcı dostu arayüzü: Karmaşık ekonometrik modellerin hızlı ve kolay bir şekilde uygulanmasını sağlar. [@RİOS]
+
+Çok zaman dönemli DiD yöntemi, bir müdahalenin (devlet yardımının) etkisini, farklı gruplar ve zamanlar için ayrı ayrı hesaplar. Bu yöntemin temelinde, grup-zaman müdahale etkisi (Avarage Treatment Effect for the Treated, ATT(g,t)) adı verilen bir kavram yatmaktadır. Bu etki, belirli bir grup (g) ve zaman diliminde (t) müdahalenin sonucunu ölçer. Bu yöntem basitçe müdahalenin farklı zamanlarda farklı gruplar üzerindeki etkisini anlamamızı sağlar.
+
+(müdahale etkisini grup (g) ve zaman (t) bazında tanımlar. Grup-zaman müdahale etkisi (Avarage Treatment Effect for the Treated) ATT(g,t) aşağıdaki gibi ifade edilir.
+
+$ATT(g,t) = E[Y_t(1) - Y_t(0) | G = g]$
+
+-   $Y_t(1)$: Müdahale sonrası bir grupta meydana sonuçtur. (örneğin, devlet yardımı sonucunda firmaların yaptığı yatırım miktarı)
+
+-   $Y_t(0)$: Aynı grupta müdahale olmasaydı elde edilecek sonuçtur.
+
+-   $G = g$ : Belirli bir zamanda müdahale alan gruptur. (örneğin 2022'de)
+
+Bu formül, müdahalenin belirli bir grup ve zaman için ne kadar fark yarattığını ölçer, Örneğin 2022'de devlet yardımı alan bir bölgedeki firmaların yatırım miktarı, yadım almamış olsalardı ne kadar yatırım yapacaklardı sorusuna karşılık gelir.
+
+Bu yöntemin çalışması için temel bir varsayım olan paralel trendler varsayımının sağlanması gerekir. Paralel trendler varsayımı, müdahale olmasa dahi müdahale alan (örneğin, yardım alan bölgeler) ve almayan grupların ortalama sonuçlarının (örneğin, yatırım miktarı) zaman içinde benzer bir eğilim göstereceğini varsayar. Yani müdahale olmasaydı müdahale alan ve almayan grupların benzer bir trend izleyecğini ifade eder.
+
+Eğer gruplar arasında bazı farklılıklar varsa, örneğin bölgelerin nüfusu ya da ekonomik durumu farklıysa bu farklılıkları kontrol etmek için koşullu paralel trendler varsayımı kullanılır. Bu varsayım, şu şekilde ifade edilir:
+
+$E[Y_t(0) - Y_{t-1}(0) | X, G = g] = E[Y_t(0) - Y_{t-1}(0) | X, G = 0]$
+
+$Y_t(0)$: Müdahale gerçekleşmediği durumda, bir birimin zaman $t$'deki potansiyel sonucunu ifade eder. CSDiD yöntemi, bu potansiyel sonucu tahmin etmek için Sonuç Regresyonu (Outcome Regression), Ters Olasılık Ağırlıklandırması (Inverse Probability Weighting, IPW) ve Çift Sağlam (Doubly Robust) tahminleme stratejilerini kullanır.
+
+-   Sonuç regresyonu (outcome regression) yöntemi, kontrol grubunun gözlemlerini kullanarak $Y_t(0)$ için bir regresyon modeli oluşturur. Literatürde bu modele θ₀(x)\* olarak da atıfta bulunulur. Model:
+
+$$Y_t(0) = f(X; \beta) + \epsilon$$
+
+Burada
+
+$f(X; \beta)$: Kovaryetlere ($X$) bağlı bir regresyon fonksiyonudur (örneğin, lineer regresyon).
+
+$\epsilon$: Hata terimi.
+
+Bu model, müdahale grubu ($G = g$) için $Y_t(0)$'ı tahmin etmede kullanılır.
+
+-   Ters olasılık ağırlıklandırması (inverse probability weighting, IPW) kullanılarak birimlerin müdahale alma olasılığı $\hat p(X)$ hesaplanır. Yani müdahale alan ve almayan birimler, bölge nüfusu, bölge geliri gibi özellikler açısından benzer hale getirilir ve müdahalenin etkisinin daha doğru ölçülmesi sağlanır.
+
+    Bunun için her birimin müdahale alma olasılığı hesaplanır. Bu olasılık, kovaryetlere (nüfus, gelir düzeyi gibi) bağlıdır.
+
+    Müdahale alan birimler ($G = g$) için ağırlık, $ω_i = 1/\hat p(X_i)$ olarak hesaplanır, burada $\hat{p}(X_i)$, müdahale alma olasılığıdır.
+
+    Müdahale almayan birimler ($G = 0$) için ağırlık, $ω_i = 1/(1-\hat p(X_i))$ olarak hesaplanır.
+
+    Bu ağırlıklar, müdahale ve kontrol gruplarını kovaryetler bakımından dengeleyerek, sanki rastgele seçilmiş gibi davranmalarını sağlar.
+
+    Kontrol grubunun ağırlıklandırılmış sonuçları kullanılarak, müdahale grubunun müdahale almasaydı ne olacağı $Y_t(0)$ tahmin edilir.
+
+IPW ile müdahale etkisi şu şekilde tahmin edilir:
+
+$$
+ATT_{IPW}(g,t) = E\left[ \frac{D_{g,t} \cdot Y_t}{\hat{p}(X)} - \frac{(1 - D_{g,t}) \cdot Y_t}{1 - \hat{p}(X)} \right]
+$$
+
+Burada:
+
+$D_{g,t}$: Müdahale göstergesi (1 = müdahale aldı, 0 = müdahale almadı).
+
+$Y_t$: Gözlemlenen sonuç (örneğin, yatırım miktarı).
+
+$\hat{p}(X)$: Kovaryetlere bağlı müdahale alma olasılığı.
+
+Bu formül, $Y_t(0)$'ı kontrol grubunun ağırlıklandırılmış verilerinden tahmin eder.
+
+-   Çift sağlam (Doubly-Robust) yöntemi, sonuç regresyonu ve ters olasılık ağırlıklandırması yöntemlerini birleştirir. Bu yöntem, her iki modelden birinin yanlış birinin doğru olması durumunda bile doğru tahminler üretir, bu yüzden çift sağlam (doubly robust) olarak adlandırılır.
+
+    Yani doubly-robust hem sonuçları modelleyerek hem de ağırlıklandırma yaparak \$ Y_t(0)\$'ı tahmin eder. Eğer modellerden biri yanlışsa da doğru sonuç alma şiansı yüksektir.
+
+Doubly-Robust yöntemi sonuç regresyonu ve ters olasılıklı ağırlıklandırmayı aşağıdaki gibi birleştirir:
+
+$ATT_{DR}(g,t) = E\left[ \frac{D_{g,t} (Y_t - \hat{m}(X))}{\hat{p}(X)} - \frac{(1-D_{g,t}) (Y_t - \hat{m}(X))}{1-\hat{p}(X)} + \hat{m}(X) \right]$
+
+Burada:
+
+$\hat{m}(X)$: Sonuç regresyonu modelinden tahmin edilen $E[Y_t(0)|X]$'dir.
+
+$\hat{p}(X)$: Propensity score.
+
+Bu formül, hem ağırlıklandırmayı hem de regresyon tahminini birleştirir.
+
+#### Veri Yapısı ve Analitik Tasarım
+
+Uygulanan politikaların zaman içindeki etkisini analiz etmek için kullanılan çok zamanlı DiD yöntemlerinde, veri **panel veri** yapısındadır. Panel veri yapısı, her bir gözlem biriminin (örneğin firma, şehir, kişi) birden fazla yıla ait gözlemi bulunduğunda oluşur.
+
+Devlet yardımı örneğinde ise, farklı şehirlerin bazıları 2022'de, bazıları ise 2023'te yardımı almıştır. Bazı şehirler ise hiç yardım almamıştır. Aşağıda örnek bir veri seti gösterilmektedir.
+
+|Şehir (i) |Yıl (t) |Yardım Durumu |Yardım Yılı (G) |İşsizlik Oranı (X) |Kişi Başına Gelir (Y) |
+|-----------|---------|---------------|-----------------|--------------------|-----------------------|
+|Ankara    |2020    |0             |2022            |...                |...                   |
+|Ankara    |2021    |0             |2022            |...                |...                   |
+|Ankara    |2022    |1             |2022            |...                |...                   |
+|Ankara    |2023    |1             |2022            |...                |...                   |
+|Ankara    |2024    |1             |2022            |...                |...                   |
+|İstanbul  |2020    |0             |2023            |...                |...                   |
+|İstanbul  |2021    |0             |2023            |...                |...                   |
+|İstanbul  |2022    |0             |2023            |...                |...                   |
+|İstanbul  |2023    |1             |2023            |...                |...                   |
+|İstanbul  |2024    |1             |2023            |...                |...                   |
+|İzmir     |2020    |0             |0               |...                |...                   |
+|İzmir     |2021    |0             |0               |...                |...                   |
+|İzmir     |2022    |0             |0               |...                |...                   |
+|İzmir     |2023    |0             |0               |...                |...                   |
+|İzmir     |2024    |0             |0               |...                |...                   |
+|Gaziantep |2020    |0             |0               |...                |...                   |
+|Gaziantep |2021    |1             |2021            |...                |...                   |
+|Gaziantep |2022    |1             |2021            |...                |...                   |
+|Gaziantep |2023    |1             |2021            |...                |...                   |
+|Gaziantep |2024    |1             |2021            |...                |...                   |
+|Konya     |2020    |0             |0               |...                |...                   |
+|Konya     |2021    |0             |0               |...                |...                   |
+|Konya     |2022    |0             |0               |...                |...                   |
+|Konya     |2023    |0             |0               |...                |...                   |
+|Konya     |2024    |0             |0               |...                |...                   |
+
+**Yardım Durumu** değişkeni şehir o yıl devlet yardımından yararlanmışsa 1, yararlanmamışsa 0 olur.
+
+**Yardım Yılı (G)** şehir yardım almışsa, ilk yardım aldığı yılı gösterir. Yani yardım alan birimin müdahale grubuna dahil olduğu ilk yıl, ait olduğu grubu oluşturur.
+
+Bu yapı, farklı şehirlerin farklı yıllarda müdahale aldığı, **merdiven yapısı** (staggered treatment) ile uyumludur. Bu örnekte en erken yardım 2021'de, en geç yardım ise 2023'te verilmiştir. İzmir ve Konya gibi hiç yardım almamış iller de bulunmaktadır ve analizde **kontrol grubu** olarak işlev görebilir. 
+
+| Şehir     | 2020 | 2021 | 2022 | 2023 | 2024 |
+| --------- | ---- | ---- | ---- | ---- | ---- |
+| Gaziantep | 0    | ✅    | ✅    | ✅    | ✅    |
+| Ankara    | 0    | 0    | ✅    | ✅    | ✅    |
+| İstanbul  | 0    | 0    | 0    | ✅    | ✅    |
+| İzmir     | 0    | 0    | 0    | 0    | 0    |
+| Konya     | 0    | 0    | 0    | 0    | 0    |
+
+
+Bu mantıkla oluşturulan bir veri setinin _panelview_ fonksiyonu kullanılarak görselleştirilmesi sonucunda ise aşağıdakine benzer bir veri yapısı oluşur. Bu görselleştirme, analizde vurgusu yapılan merdiven yapısının da ortaya konmasını sağlar. 
+
+```{r echo=FALSE, message=FALSE, warning=FALSE}
+gorsel <- read.csv("gorsel.csv")
+
+library(panelView)
+
+panelview(Y ~ treat, data = gorsel, index = c("id", "period"),
+          type = "treat", xlab = "Period", ylab = "Unit",
+          by.timing = TRUE, gridOff = TRUE, legendOff = FALSE, display.all = TRUE)
+
+```
+
+Bu grafik, veri setindeki birimlerin (id) müdahale durumunu (treat) zaman dönemleri (period) boyunca görselleştirir ve merdiven yapısını (staggered treatment) açıkça ortaya koyar. Her birimin hangi dönemde müdahaleye başladığını (örneğin, G = 1, 2, 3, 4, 5) renklerle belirtilmiş kohortlara göre gösterir, kontrol grubu (G = 0) ise müdahale almayan birimler olarak ayrılır. Grafik, müdahale öncesi ve sonrası dönemlerdeki dağılımı inceleyerek, paralel eğilimler varsayımını değerlendirmek için faydalı bir görsel araç sunar. Görüldüğü gibi analiz öncesi dönemi temsil eden 1. periyotta da 95 birim destek almaktadır. 2. periyotta 96 birim müdahale grubuna eklenirken 3. periyotta 89 birim destek almaya başlamıştır. Bunların müdahale almaya başladıkları periyot, aslında ait oldukları kohortları temsil etmektedir.  
+
+Yöntemin R üzerindeki örnek bir uygulaması, rehberin uygulama örneklerine ilişkin kısmına eklenmiştir.
+
+# Çok Dönemli Farkların Farkı Analizi İçin Veri Setinin Hazırlanması
+
+Callaway ve Sant'Anna (2021) tarafından geliştirilen çok dönemli farklar-farkı (DiD) analizinin uygulanması için csdid fonksiyonuna uygun bir simüle edilmiş veri seti hazırlanmıştır. green1 veri seti, yeşil dönüşüm odaklı Ar-Ge çalışmalarının desteklenmesine yönelik bir örnek olarak tasarlanmıştır. Bu kısım, veri setinin yapısını, sütunlarını ve analiz için kullanımını açıklamaktadır.
+
+green1 veri seti, panel veri yapısında simüle edilmiş bir veri setidir ve 600 birey (id) ile 5 zaman dönemi (period) için toplam 3000 gözlem içerir. Veri seti, R programlama dilinde tidyverse kütüphanesi kullanılarak oluşturulmuştur. Yeşil dönüşüm bağlamında, birimler (örneğin, firmalar) farklı dönemlerde Ar-Ge teşviklerinden faydalanmış ve bu teşviklerin etkileri analiz edilmiştir.
+
+Veri seti aşağıdaki sütunları içerir:
+
+**1. id:**  Birim tanımlayıcısı. Her birime (örneğin, bir firmaya) benzersiz bir kimlik atar.
+
+-   Panel veri yapısında birimleri tanımlar. csdid fonksiyonunda idname = "id" olarak kullanılır.
+
+-   Örnek Değerler: 1, 2, 3, ..., 600.
+
+**2. period:**
+
+-   Zaman dönemini temsil eder. 1'den 5'e kadar değer alır ve yıllar gibi düşünülebilir (örneğin, 2020, 2021, 2022, 2023, 2024 olarak etiketlenebilir).
+
+-   Panel veri yapısında zaman boyutunu tanımlar. csdid fonksiyonunda tname = "period" olarak kullanılır.
+
+-   Örnek Değerler: 1, 2, 3, 4, 5. Dönemler, isteğe bağlı olarak yıllarla (örneğin, 2020-2024) etiketlenebilir; bu, analizin yorumlanmasını kolaylaştırabilir.
+
+**3. G:**
+
+-   Müdahale grubunu (kohort) tanımlar. Callaway ve Sant'Anna (2021) makalesinde kohort, müdahalenin (örneğin, Ar-Ge teşviki) başladığı dönemi ifade eder. G, bir birimin müdahaleye ilk kez maruz kaldığı dönemi gösterir. G = 0, hiç müdahale almayan kontrol grubunu temsil eder.
+
+-   Gruplar:
+
+    |       |           |                                                     |
+    |-------|-----------|-----------------------------------------------------|
+    | G = 1 | 75 birim  | 1\. dönemde müdahaleye başlar.                      |
+    | G = 2 | 53 birim  | 2\. dönemde müdahaleye başlar.                      |
+    | G = 3 | 124 birim | 3\. dönemde müdahaleye başlar.                      |
+    | G = 4 | 69 birim  | 4\. dönemde müdahaleye başlar.                      |
+    | G = 5 | 75 birim  | 5\. dönemde müdahaleye başlar.                      |
+    | G = 0 | 204 birim | hiç müdahale almaz (kontrol grubu, "nevertreated"). |
+
+-   csdid fonksiyonunda gname = "G" olarak kullanılır ve kohort bazında grup-zaman müdahale etkilerini (ATT(g,t)) hesaplamayı sağlar.
+
+-   Örneğin, G = 2 olan bir birim, 2. dönemde müdahaleye başlar ve period >= 2 için müdahale durumu (treat) 1 olur.
+
+**4. treat:**
+
+-   Müdahale durumunu gösterir. Bir birimin ilgili dönemde müdahaleye maruz kalıp kalmadığını belirtir.
+
+-   Müdahalenin olmadığı periyotlarda 0 değeri alırken müdahalenin bulunduğu periyotlarda 1 değeri alır.
+
+-   period = G olduğunda treat = 1, aksi takdirde treat = 0. Kontrol grubu (G = 0) için her zaman treat = 0.
+
+-   Görselleştirmelerde (örneğin, panelView) ve ek analizlerde kullanılır. csdid doğrudan G ve period'dan müdahale durumunu çıkarır, bu nedenle zorunlu değildir.
+
+**5. emp:**
+
+-   İstihdam düzeyini temsil eden sayısal bir değişken (firmanın çalışan sayısı).
+
+-   Logaritması (X1) kovaryat olarak analizde yer alır.
+
+**6. X1:**
+
+-   emp'nin doğal logaritması.
+
+-   csdid analizinde kovaryat olarak kullanılır ve bağımlı değişkendeki varyasyonu açıklamaya yardımcı olur.
+
+**7. prev_green_rd:**
+
+-   Müdahale öncesindeki Ar-Ge harcamalarını temsil eder. Bir birimin yeşil dönüşümle ilgili önceki yatırımlarını simüle eder.
+
+-   green1_rd'nin hesaplanmasında bir bileşen olarak kullanılır. Logaritması (X2) kovaryat olarak analizde yer alır.
+
+**8. X2:**
+
+-   prev_green1_rd'nin doğal logaritması.
+
+-   csdid analizinde kovaryat olarak kullanılır.
+
+**9. green1_rd:**
+
+-   Ana sonuç değişkeni, yeşil dönüşümle ilgili Ar-Ge harcamalarını temsil eder.
+
+-   Bağımlı değişkenin (Y) temelini oluşturur.
+
+**10. Y:**
+
+-   Bağımlı değişken, green1_rd'nin doğal logaritması.
+
+-   csdid fonksiyonunda yname = "Y" olarak kullanılır ve müdahale etkilerinin tahmin edildiği değişkendir.
+
+**11. sector:**
+
+-   Birimlerin ait olduğu sektörü temsil eden kategorik bir değişkendir. cluster sütunundaki sayısal değerlerden (1'den 8'e) türetilmiştir ve her bir küme, bir sektöre karşılık gelir (Technology, Energy, Manufacturing, Health, Agriculture, Finance, Retail, Transport). Birimlerin ait olduğu sektördür, cluster olarak adlandırılan sütundaki atamalardan türetilmiştir.
+
+-   Analizde doğrudan kullanılmaz, ancak sektör bazında müdahale etkilerini veya müdahale oranlarını görselleştirmek için faydalıdır. cluster sütunu, kümelenmiş standart hatalar için kullanılırken, sector bu kümeleri anlamlı sektör isimleriyle etiketler.
+
+R programında verilerin çağırılması ve görselleştirilmesine ilişkin kodlar bulunmaktadır. 
+
+Öncelikle gerekli kütüphanelerin bulunmaması halinde öncelikle indirilmesi gerekir. 
+
+```{r eval=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+install.packages("tidyverse") # tibble ve ggplot2 kütüphanelerini içerir
+
+install.packages("panelView")
+
+install.packages("did")
+```
+
+İndirilen paketler aşağıdaki kodlar çalıştırılarak çağırılır. 
+
+```{r echo=TRUE, message=FALSE, warning=FALSE, paged.print=FALSE}
+library(tidyverse)
+library(panelView)
+library(did)
+```
+
+Paketler çağırıldıktan sonra veri setinin tanımlanması ve incelenmesi için aşağıdaki kodlar kullanılır. Aynı zamanda veri setinin örnek yapısının görülebilmesi amacıyla veri setinden bir kesitin görülebilmesi amacıyla ilk 50 satırının da gösterilmesi sağlanmıştır. Burada bağımlı ve bağımsız değişkenin doğal logaritması olan X1, X2 ve Y değişkenleri hariç tutulmuştur.  
+
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
+green1 <- read.csv("green1.csv")
+```
+```{r eval=FALSE, message=FALSE, warning=FALSE, include=FALSE, paged.print=FALSE}
+head(green1, n = 50)
+```
+
+```{r message=FALSE, warning=FALSE, include=FALSE, paged.print=FALSE}
+library(knitr)
+library(kableExtra)
+```
+
+
+
+```{r echo=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+green1_subset <- green1[1:50, c("id", "period", "G", "treat", "emp", "prev_hamgreen_rd", "hamgreen_rd")]
+
+# Tabloyu kable ile oluştur ve kableExtra ile biçimlendir
+kable(green1_subset, 
+      caption = "green1 Veri Setinin İlk 50 Satırı",
+      digits = 2,  # Sayısal değerlerde 2 ondalık basamak
+      format = "pandoc") %>% # Word için pandoc formatı
+  kable_styling(font_size = 8,  # Yazı tipi boyutunu küçült
+                full_width = FALSE,  # Tabloyu sayfa genişliğine yayma
+                position = "left")
+```
+
+Veri yapısının görselleştirilmesi amacıyla _panelview_ fonksiyonu kullanılır. Verinin merdiven yapısında (staggered treatment) olup olmadığı da bu şekilde anlaşılabilir. 
+
+Müdahale öncesi dönem olan 1. periyotta 62 birimin hali hazırda müdahale aldığı görülüyor. Bu kısımda daha önceden de müdahale alan birimlerin olup olmaması analizlerde bir değişikliğe sebep olmaz. Bu kısımda sadece kontrol grubu verilerinin olması da uygun olur. 2, 3, 4 ve 5. periyotlarda unit yazan kısımda bulunan kadar birimin müdahaleye dahil olduğu ve müdahale grubunun yılalr içinde kümülatif bir biçimde büyüdüğü görülmektedir. Örneğin 2. periyotta 42, 3. periyotta 105 kişi müdahaleye dahil olmuştur. 
+
+```{r}
+# müdahale yapısını görselleştir
+library(panelView)
+
+panelview(Y ~ treat, data = green1, index = c("id", "period"),
+          type = "treat", xlab = "Period", ylab = "Unit",
+          by.timing = TRUE, gridOff = TRUE, legendOff = FALSE,
+          main = "Yeşil Dönüşüm Ar-Ge Teşvikleri Görseli")
+
+
+
+```
+
+Uyarıda 500'den fazla unit varsa 500 rastgele birim seçilerek görselleştirme yapılacağı belirtilmiştir. Bu sebeple "display.all = TRUE" parametresi eklenerek görsel aşağıda yeniden oluşturulmuştur. Bu 
+
+```{r}
+panelview(Y ~ treat, data = green1, index = c("id", "period"),
+          type = "treat", xlab = "Period", ylab = "Unit",
+          by.timing = TRUE, gridOff = TRUE, legendOff = FALSE, display.all = TRUE,
+          main = "Yeşil Dönüşüm Ar-Ge Teşvikleri Görseli")
+```
+
+
+
+Veri yapısının incelenemsinin ardından csdid yöntemi kullanılarak analizin gerçekleştirilmesi uygundur. Analiz için genel bilgiler;
+
+  yname = "Y": Bağımlı değişken, green1_rd’nin logaritması.
+  
+  tname = "period": Zaman değişkeni (1’den 5’e kadar).
+  
+  idname = "id": Birim tanımlayıcısı.
+  
+  gname = "G": Kohort tanımlayıcısı (müdahalenin başladığı dönem).
+  
+  control_group = "nevertreated": Kontrol grubu, hiç müdahale almayan birimler (G = 0).
+  
+  xformla = ~ X1 + X2: Kovaryatlar (emp ve prev_green1_rd’nin logaritmaları).
+  
+  clustervars = "cluster": Kümelenmiş standart hatalar, cluster sütununa göre hesaplandı.
+  
+  Yöntem: Çift sağlam (Doubly Robust) tahminleme kullanıldı.
+
+
+  Analiz sonucunda uyarı alınmıştır. Bu uyarı; 75 birimin, ilk dönemde (period = 1) zaten müdahale gördüğü için   analizden çıkarıldığını bildirir. Bu, G = 1 kohortundan etkilenen bir durumdur ve analiz, yalnızca müdahale     sonrası etkilere odaklanır.
+
+Analiz iki şekilde yapılabilmektedir. Birisi control_grup = "nevertreated" parametresi kullanılarak, yalnızca hiç destek almayan birimlerin kontrol grubunda kullanılmasını sağlar. Diğeri ise control_grup = "notyettreated" 
+
+## Nevertreated Yöntemi
+
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
+# DiD analizi
+csdid_result <- att_gt(
+  yname = "Y", 
+  tname = "period", 
+  idname = "id",
+  gname = "G", 
+  xformla = ~ X1 + X2, 
+  data = green1,
+  control_group = "nevertreated", 
+  clustervar = "cluster")
+summary(csdid_result)
+
+```
+Tablo, farklı kohortlar (Group) ve zaman dönemleri (Time) için ortalama müdahale etkilerini (ATT(g,t)) gösteriyor. Her satır, belirli bir kohortun (G) belirli bir dönemde (t) müdahale etkisini temsil eder. Ana sütunlar:
+
+Group: Müdahaleye başlama dönemi (kohort, G).
+
+Time: Etkinin ölçüldüğü dönem (period).
+
+ATT(g,t): Müdahalenin ortalama müdahale etkisi.
+
+Std. Error: Standart hata, tahminin belirsizliğini gösterir.
+
+[95% Simult. Conf. Band]: %95 güven aralığı, sıfırı kapsamıyorsa etki istatistiksel olarak anlamlıdır (* ile işaretlenmiş).
+
+
+G = 2 Kohortu (2. dönemde müdahaleye başlayan 53 birim):
+
+  Time = 2: ATT(g,t) = 0.1734*, güven aralığı [0.0216, 0.3251]. Müdahale başladığında anlamlı ve pozitif bir etki (yaklaşık 0.17 birim).
+  
+  Time = 3: ATT(g,t) = 0.3257*, güven aralığı [0.2035, 0.4478]. Etki artıyor (yaklaşık 0.33 birim).
+  
+  Time = 4: ATT(g,t) = 0.4146*, güven aralığı [0.2847, 0.5446]. Daha güçlü bir artış (yaklaşık 0.41 birim).
+  
+  Time = 5: ATT(g,t) = 0.6942*, güven aralığı [0.5041, 0.8843]. En yüksek etki, yaklaşık 0.69 birim.
+
+Yorum: müdahale etkisi zamanla artıyor, bu da müdahalenin kümülatif bir pozitif etkisi olduğunu gösteriyor.
+
+G = 3 Kohortu (3. dönemde müdahaleye başlayan 124 birim):
+
+  Time = 2: ATT(g,t) = -0.0342, güven aralığı [-0.1963, 0.1280]. Anlamlı değil, sıfıra yakın.
+
+  Time = 3: ATT(g,t) = 0.1697*, güven aralığı [0.0648, 0.2746]. Müdahale başladığında anlamlı ve pozitif (yaklaşık 0.17 birim).
+
+  Time = 4: ATT(g,t) = 0.2873*, güven aralığı [0.0986, 0.4761]. Etki artıyor (yaklaşık 0.29 birim).
+
+  Time = 5: ATT(g,t) = 0.5563*, güven aralığı [0.3652, 0.7473]. Güçlü bir artış (yaklaşık 0.56 birim).
+
+Yorum: Müdahale öncesi etki yok, ancak müdahale sonrası dönemde zamanla artan bir pozitif etki görülüyor.
+
+
+G = 4 Kohortu (4. dönemde müdahaleye başlayan 69 birim):
+
+  Time = 2: ATT(g,t) = 0.0848, güven aralığı [-0.0381, 0.2077]. Anlamlı değil.
+
+  Time = 3: ATT(g,t) = -0.0134, güven aralığı [-0.2060, 0.1792]. Anlamlı değil.
+
+  Time = 4: ATT(g,t) = 0.0545, güven aralığı [-0.1130, 0.2220]. Anlamlı değil.
+
+  Time = 5: ATT(g,t) = 0.4203*, güven aralığı [0.2496, 0.5910]. Müdahale başladığında anlamlı ve pozitif (yaklaşık 0.42 birim).
+
+Yorum: Etki, müdahale sonrası (5. dönemde) belirgin hale geliyor.
+
+
+G = 5 Kohortu (5. dönemde müdahaleye başlayan 75 birim):
+
+  Time = 2: ATT(g,t) = 0.1245*, güven aralığı [0.0280, 0.2209]. Müdahale öncesi anlamlı bir etki (belki bir beklenti etkisi).
+
+  Time = 3: ATT(g,t) = -0.0038, güven aralığı [-0.1364, 0.1289]. Anlamlı değil.
+  
+  Time = 4: ATT(g,t) = -0.0425, güven aralığı [-0.2707, 0.1857]. Anlamlı değil.
+
+  Time = 5: ATT(g,t) = 0.1567, güven aralığı [-0.0159, 0.3293]. Sınırda anlamlı değil.
+
+Yorum: 2. dönemde beklenmedik bir pozitif etki var, ancak müdahale sonrası (5. dönemde) etkisi sınırlı.
+
+
+Müdahale etkileri, kohortların müdahale sonrası dönemlerinde (özellikle Time >= G) artıyor. Örneğin, G = 2 ve G = 3 için 5. dönemde sırasıyla 0.6942 ve 0.5563 gibi yüksek değerler görülüyor.
+Negatif veya sıfıra yakın etkiler (örneğin, G = 4, Time = 3 veya G = 5, Time = 4) müdahale öncesi veya erken dönemde sınırlı.
+Anlamlı etkiler (* ile işaretlenmiş), güven aralığının sıfırı kapsamadığı durumlarda görülüyor.
+
+**P-değeri: 0.46307**
+
+Yorum: P-değeri 0.05’ten büyük olduğu için paralel eğilimler varsayımı kabul edilir. Bu, müdahale olmasaydı müdahale ve kontrol gruplarının sonuçlarının (Y) zaman içinde benzer bir trend izleyeceğini gösteriyor.
+
+Buradaki paralel trendler varsayımı bir hipotez testine dayanır. 
+
+* Sıfır Hipotezi (H₀): Paralel trendler varsayımı geçerlidir, yani gruplar arasında müdahale öncesi dönemde anlamlı bir trend farkı yoktur.
+
+* Alternatif Hipotez (H₁): Paralel trendler varsayımı ihlal edilmiştir, yani gruplar arasında müdahale öncesi dönemde anlamlı bir trend farkı vardır.
+
+P-değeri, sıfır hipotezinin doğru olma olasılığını gösterir. Bu değer, istatistiksel anlamlılık düzeyine (genellikle 0.05) göre yorumlanır:
+
+* P-değeri ≥ 0.05: Sıfır hipotezi reddedilemez, yani paralel trendler varsayımı sağlanıyor kabul edilir.
+
+* P-değeri < 0.05: Sıfır hipotezi reddedilir, yani paralel trendler varsayımı ihlal ediliyor demektir.
+
+Bu, analizin temel koşulu karşıladığını ve güvenilir sonuçlar üretebileceğini doğruluyor. p değeri düşük olsaydı eğer, DiD'in müdahale etkisini (ATT(g,t)) doğru ölçmesini zorlaştırır, çünkü birimlerin arasında meydana gelen farkların müdahale etkisiyle değil, başka faktörlerle açıklanabileceğini gösterir.
+
+Analiz Detayları
+
+Kontrol Grubu: "Never Treated" (G = 0), hiç müdahale almayan 204 birim.
+Anticipation Periods: 0, yani birimler müdahaleyi beklemiyor (önceden bilinçli bir tepki yok).
+Kümelenmiş Standart Hatalar: cluster sütununa göre hesaplandı, bu da birim grupları arasındaki bağımlılıkları hesaba katar.
+Değişikliklerin Etkisi: Müdahale öncesi trendleri eşitleme, paralel eğilimler varsayımını geçerli kılmış. Bu, hamgreen veri setindeki ayarların başarılı olduğunu gösteriyor.
+
+
+Genel Değerlendirme
+
+Müdahalenin Etkisi: Müdahale, kohortların müdahale sonrası dönemlerinde (özellikle 4. ve 5. dönemlerde) pozitif ve anlamlı bir etki yaratıyor. Örneğin, G = 2 için 5. dönemde ATT 0.6942, bu da yaklaşık %69’luk bir artış olduğunu gösteriyor (logaritmik ölçekte). Bu, yeşil dönüşüm teşviklerinin zamanla güçlü bir etkisi olduğunu destekliyor.
+
+Heterojenlik: Farklı kohortlar arasında etkiler değişiyor. G = 2 ve G = 3 yüksek etkiler gösterirken, G = 5’te etki daha sınırlı. Bu, müdahalenin zamanlamasına veya birim özelliklerine bağlı olabileceğini düşündürüyor.
+
+Burada bir de sonuçların görselleştirilmesi uygun olur: 
+```{r eval=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+ggdid(csdid_result)
+```
+
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
+p <- ggdid(csdid_result) +
+  theme(
+    axis.text = element_text(size = 5),
+    axis.title = element_text(size = 14),
+    legend.text = element_text(size = 12)
+  )
+
+print(p)
+```
+
+y ekseninde (dikey eksen) bulunan 0.2, 0.75 gibi değerler çıktı değişkeninin tahmini değerleridir. 
+
+**1. Gruplar**
+Group 2, Group 3, Group 4, Group 5 gibi her satır farklı bir "müdahale grubu"nu temsil ediyor.
+
+Gruplar, müdahalenin gerçekleştiği farklı yıllara göre ayrılmış olabilir (örneğin Group 2 → 2. yılda müdahale alanlar).
+
+**2. X ekseni**
+Zamanı gösteriyor (2, 3, 4, 5 gibi yıl kodları).
+
+Her grup için bu zaman çizgisi kendi müdahale zamanına göre hizalanmış olabilir (ör. 0 noktası müdahale yılı, negatifler öncesi, pozitifler sonrası).
+
+**3. Y ekseni**
+Çıktı değişkeninin (sonuç değişkeninin) tahmini ortalama değeri.
+
+Dikey çizgiler ± standart hata aralıklarını gösteriyor, yani istatistiksel belirsizliği.
+
+**4. Renkler**
+Kırmızı (Pre): Müdahale öncesi ortalama değer.
+
+Mavi (Post): Müdahale sonrası ortalama değer.
+
+**5. Yorumlama Mantığı**
+Eğer Post değerleri (mavi) Pre değerlerinden belirgin şekilde yüksekse/düşükse ve hata çubukları çok az örtüşüyorsa → müdahalenin etkisi anlamlı olabilir.
+
+Bazı gruplarda (ör. Group 2, Group 3) müdahale sonrası değerlerde artış var.
+
+Bazı gruplarda (ör. Group 5) çok küçük değişim gözlenmiş ve hata payı geniş — bu, etkinin istatistiksel olarak anlamlı olmayabileceğini gösterir.
+
+Zaman içindeki eğilim, sadece müdahale sonrası değil, öncesinde de paralel gidiyorsa → DiD yaklaşımı için paralel trend varsayımı sağlanmış olabilir.
+
+
+### Nevertreated Yönteminde Dinamik Etkiler Analizi
+
+csdid_result şeklinde tanımlanan sonuçlara type = "dynamic" parametresinin eklenmesiyle hesaplanır. Dynamic etkiler, müdahalenin zaman içerisinde nasıl evrildiğini ölçer. 
+
+
+* **Göreli Zaman Bazlı Müdahale Etkisi:** müdahale başlangıcından (yani event_time = 0) önceki ve sonraki dönemlerdeki ortalama müdahale etkielrini analiz eder. Bu hesaplamalar, müdahalenin kısa vadeli mi uzun vadeli mi yoksa zamanla artan-azalan bir etkisi mi olduğunu gösterir. Örneğin G = 2 kohortu için event_time = 0'da ATT = 0.17 iken event_time = 3'te 0.69 ise müdahalenin zamanla güçlendiğini gösterir. 
+
+* **Dinamik Değişim:** Müdahalenin etkisinin müdahale sonrası dönemlerde nasıl değiştiğini gösterir. Sıçrama, azalma, artma, istikrar gibi bilgileri ortaya koyar, örneğin event_time = 1'de etki düşükken event_time = 2'de yükseliyorsa müdahalenin gecikmeli etkisi olabilir. 
+
+
+* **Paralel Trendlerin Doğrulanması:** Müdahale öncesi (event_time < 0) dinamik etkiler sıfır etrafında olmalı iken anlamlı olmamalıdır. 
+
+* **Heterojen Zamanlama:** Farklı kohortlar için (örneğin G = 2 vs G = 3) dinamik etkilerin karşılaştırılması, müdahalenin zamanlamaya bağlı olarak nasıl değiştiğini gösterir. 
+
+Aşağıda bir örneği bulunmaktadır.
+
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
+# Dynamic etkileri hesapla
+agg_dynamic <- aggte(csdid_result, type = "dynamic")
+
+# Sonuçları özetle
+summary(agg_dynamic)
+
+
+```
+Çıktılarda bulunan Event Time müdahale başlangıcına göre göreli zaman dilimlerini temsil eder. Negatif değerler müdahale öncesi, 0 müdahale başlangıcı, pozitif değerler müdahale sonrası dönemleri temsil eder. Estimate ortalam müdahale etkisini (ATT) logaritmik ölçekte ortaya koyar. (Veri setinde sonuç değişkeninin logaritması alınmıştır.) 
+
+**Event Time = -3** ATT = 0.1245*, [0.0362, 0.2127]
+
+Müdahale öncesi 3. döneem. 0.1245 hesaplanan ATT değeri anlamlı ve pozitif etki göstermektedir. Bu paralel trendler varsayımı ile çaltışma anlamına gelebilir ancak kovaryatların rastgele varyasyonunun bir sonucu da olabilir. Çünkü genel p-değeri 0.46307 bulunmuştur. 
+
+**Event Time = -2** ATT = 0.0387, [-0.0155, 0.0928]
+
+Müdahale öncesi 2. dönemdir, sonuçlar anlamlı değil (sıfır etrafında), parlel trend varsayımını destekler.  
+
+**Event Time = -1** ATT = -0.0311, [-0.1293, 0.0670]
+
+Müdahale öncesi 1. dönem, anlamlı değil, sıfır etrafında, paralel trendler varsayımıyla uyumlu. 
+
+**Event Time = 0** ATT = 0.1425*, [0.0724, 0.2126]
+
+Müdahale başlangıcı, anlamlı ve pozitif etki, yaklaşık 0.14 birim, müdahalenin hemen etkili olmaya başladığını gösterir. 
+
+**Event Time = 1** ATT = 0.3329*, [0.2532, 0.4126]
+
+Müdahale sonrası 1. dönem, anlamlı ve pozitif etki artışı görülüyor. Yaklaşık 0.33 birim.
+
+**Event Time = 2** 0.5138*, [0.3879, 0.6398]
+
+Müdahale sonrası 2. dönem, en yüksek etki burada görülüyor (yaklaşık 0.51 birim), zamanla artış devam ediyor.
+
+**Event Time = 3** ATT = 0.6942*, [0.5279, 0.8606]
+
+Müdahale sonrası 3. dönem, en yüksek etki (yaklaşık 0.69 birim), kümülatif etkiye işaret ediyor. 
+
+Aşağıda sonuçların görselleştirilmesine yönelik uygulama bulunmaktadır. 
+
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
+# Dinamik etkileri görselleştir
+ggdid(agg_dynamic)
+```
+Grafik bir etki dinamiği grafiğidir (eevent study plot). Dikey çizgiler güven aralıklarını ifade ederken yatayda bulunan kesikli çizgi, hiç etkinin bulunmadığını ifade eden referans çizgidir. 
+
+Müdahale sonrasında tahmine dilen etkiler pozitif ve zaman içinde artan bir eğilim gösteriyor. Bu durum müdahale etkisinin gecikmeli ve kademeli olarak ortaya çıktığını düşündürmektedir. Ancak zaman ilerledikçe, standart hatalar büyümüştür ve tahminlerin keskinliği biraz azalmıştır.
+
+
+### Nevertreated Yönteminde Grup Etkileri Analizi
+
+csdid_result şeklinde tanımlanan sonuçlara type = "group" parametresinin eklenmesiyle hesaplanır. Grup etkileri, her kohort (G = 2, 3, 4, 5) için ortalama müdahale etkisini hesaplar ve görselleştirir. Kohortlar arasındaki heterojenliği inlemek için kullanılır. 
+
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
+# Group etkilerinin hesaplanması
+agg_group <- aggte(csdid_result, type = "group")
+
+# Sonuçları özetle
+summary(agg_group)
+
+
+
+```
+
+type = "group" parametresi her kohort için genel ortalama müdahale etkisini (ATT) hesaplar. (Örneğin G = 2 için tüm zamanlardaki etkilerin ortalaması) Bu yöntemin kullanılması aşağıdaki işlevleri yerine getirir.
+
+* **Heterojenliği İnceleme:** Farkl kohortlar arasındaki müdahale etkisini karşılaştırır. Örneğin, erken kohort (G = 2) ile geç kohort (G = 5) arasındaki farkı gösterir. Bu müdahalenin zamanla nasıl değiştiğini anlamaya yardımcı olur.
+
+* **Genel Özetleme:** Detaylı grup - zaman ATT(g,t) değerlerini (örneğin, G = 2, Time = 4 için 0.4146) kohort bazında tek bir değere indirger. 
+
+Örneğin, G = 2 için yüksek ATT çıkarsa, erken teşvik alan firmalar daha fazla fayda görmüş anlamına gelir. 
+
+Sonuçlarda görülen "Group" sütunu brimlerin müdahaleye girdiği yılı (örneğin ikinci yılda müdahaleye alan grup) temsil eder. "Estimate" o gruptaki ortalama müdahale etkisidir.
+
+Grup bazlı analizde, müdahaleye en erken giren birimlerde ortalama etki 0.40 ile en yüksek seviyededir. Bu etki, müdahaleye giriş yılı daha geç olan gruplarda azalmaktadır. Tüm gruplardaki tahminler %95 güven düzeyinde istatistiksel olarak anlamlıdır. Standart hatalar, özellikle geç müdahaleye giren gruplarda daha büyüktür, bu da tahminlerin belirsizliğinin arttığını göstermektedir.
+
+Aşağıda bu etkilerin görselleştirilmiş hali verilmiştir.
+
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
+
+# Group etkileri görselleştir
+ggdid(agg_group)
+
+```
+
+Yatay eksen ATT'yi yani her grup için ortalam müdahale etkisini, dikey eksen müdahaleye giriş yılı grubunu (2, 3, 4, 5) ifade eder. Noktalar tahmmini etkiyi, temsil ederken noktaların sağı ve solund aoluşan çizgiler güven aralığını temsil eder.
+
+Grup bazlı ortalama müdahale etkileri, müdahaleye erken giren birimlerde daha yüksek olup, müdahaleye giriş yılı ilerledikçe azalmaktadır. Group 2’deki etki 0.40 ile en yüksek seviyedeyken, Group 5’te 0.16 seviyesine düşmüştür. Güven aralıkları müdahaleye geç giren gruplarda genişleyerek tahminlerin kesinliğinin azaldığını göstermektedir.
+
+## Notyettreated Yöntemi
+
+"nevertreated" parametresi yerine "notyettreated" parametresinin kullanılması durumunda henüz müdahale elmamış birimler kontrol grubunda kullanılır. Analiz, "notyettreated" parametresi eklenerek tekrarlandığında, kontrol grubu tanımı gelecekte müdahale alacak fakat henüz almamış birimleri de kapsayacak şekilde genişletilmiştir. Bu yöntem, müdahale ve kontrol gruplarının daha karşılaştırılabilir olmasını sağlayarak tahminlerin hassasiyetini artırabilir. 
+
+Müdahale almamış, ama ileride alacak olan birimler, yapısal olarak müdahale grubuna daha benzer olabilir, bu durumda karşılaştırma daha adil olur. Özellikle pre-trend (müdahale öncesi dönem) tahminleri sıfıra daha yakın çıkar. Sürekli kontrol olan gruplara göre, seçilim yanlılığı daha az olabilir.
+
+```{r}
+csdid_result_nyt <- att_gt(
+  yname = "Y", 
+  tname = "period", 
+  idname = "id",
+  gname = "G", 
+  xformla = ~ X1 + X2, 
+  data = green1,
+  control_group = "notyettreated", 
+  clustervar = "cluster")
+summary(csdid_result_nyt)
+```
+"notyettreated" yönteminin kullanımı, kontrol grubunu "hiçbir zaman müdahale almayanlar"dan "enüz müdahale almamış olanlara"a genişletir.
+
+* **Kontrol Grubu Tanımı:** "notyettreated", şu an müdahale almamış tüm birimleri (hem G = 0, hem de period < G) kontrol grubu olarak kullanır. Örneğin G = 3 kohortunda bulunan birimler, 2. ve 3. dönemlerde müdahale almadıkları için kontrol grubuna dahil edilir, ancak 4. ve 5. dönemde müdahale aldıklarında çıkarlar kontrol grubundan. 
+
+* **Müdahale Etkisi Tahmini:** Bu yöntem grup - zaman ortalama müdahale etkilerini (ATT(g,t)) hesaplamaya devam eder, ancak kontrol grubu dinamik olarak değişir. Bu müdahale ve kontrol gruplarının zaman içinde karşılaştırılabilirliğini artırabilir. 
+
+* **Paralel Trendler:** Müdahale öncesi dönemlerde, kontrol grubu daha geniş bir örneklem sunduğundan, paralel trendler varsayımının testinde farklı bir perspektif sağlar.
+
+*p-değeri:* 0.46549 bulunmuştur. 0.05'ten büyük olduğu için sıfır hipotezi reddedilemez, yani paralel trendler varsayımı geçerlidir. Bu, müdahale olmasaydı müdahale ve kontrol gruplarının sonuçlarının (Y) zaman içinde benzer bir trend izleyeceğini gösteriyor. 
+
+Önceki "nevertreated" analizinde p-değeri 0.46307 idi. "notyettreated" ile çok küçük bir artış (0.00242) var, bu da iki yöntemin paralel trendler varsayımını benzer şekilde desteklediğini gösteriyor. Bu, kontrol grubunun genişlemesinin (henüz müdahale almamış birimlerin eklenmesi) trendlerin tutarlılığını koruduğunu doğruluyor.
+
+
+Sonuç tablosu, farklı kohortlar (Group) ve zaman dönemleri (Time) için ortalama müdahale etkilerini (ATT(g,t)) içeriyor. Her satır, belirli bir kohortun belirli bir dönemde müdahale etkisini temsil eder.
+G = 2 Kohortu (2. dönemde müdahaleye başlayan 53 birim):
+
+Time = 2: ATT(g,t) = 0.1610*, [0.0439, 0.2782]
+
+Müdahale başladığında anlamlı ve pozitif bir etki (yaklaşık 0.16 birim).
+
+
+Time = 3: ATT(g,t) = 0.3146*, [0.1730, 0.4562]
+
+Etki artıyor (yaklaşık 0.31 birim).
+
+
+Time = 4: ATT(g,t) = 0.4152*, [0.3013, 0.5290]
+
+Daha güçlü bir artış (yaklaşık 0.42 birim).
+
+
+Time = 5: ATT(g,t) = 0.6942*, [0.5189, 0.8696]
+
+En yüksek etki (yaklaşık 0.69 birim).
+
+
+Yorum: Müdahale etkisi zamanla artıyor, kümülatif bir pozitif etki var. "nevertreated" ile (0.1734, 0.3257, 0.4146, 0.6942) karşılaştırıldığında, erken dönem etkileri (Time = 2, 3) biraz daha düşük, bu kontrol grubunun genişlemesiyle dengelenmiş olabilir.
+
+G = 3 Kohortu (3. dönemde müdahaleye başlayan 124 birim):
+
+Time = 2: ATT(g,t) = -0.0652, [-0.2042, 0.0737]
+
+Anlamlı değil, sıfıra yakın.
+
+
+Time = 3: ATT(g,t) = 0.1707*, [0.0724, 0.2691]
+
+Müdahale başladığında anlamlı ve pozitif (yaklaşık 0.17 birim).
+
+
+Time = 4: ATT(g,t) = 0.2967*, [0.1345, 0.4589]
+
+Etki artıyor (yaklaşık 0.30 birim).
+
+
+Time = 5: ATT(g,t) = 0.5563*, [0.3820, 0.7305]
+
+Güçlü bir artış (yaklaşık 0.56 birim).
+
+
+Yorum: Müdahale öncesi etki yok, müdahale sonrası dönemde artan pozitif etki var. "nevertreated" ile (0.1697, 0.2873, 0.5563) karşılaştırıldığında, Time = 4’te küçük bir azalma (0.2967), bu da kontrol grubunun etkisini yansıtabilir.
+
+G = 4 Kohortu (4. dönemde müdahaleye başlayan 69 birim):
+
+Time = 2: ATT(g,t) = 0.0644, [-0.0824, 0.2112]
+
+Anlamlı değil.
+
+
+Time = 3: ATT(g,t) = -0.0097, [-0.1945, 0.1750]
+
+Anlamlı değil.
+
+
+Time = 4: ATT(g,t) = 0.0655, [-0.1069, 0.2379]
+
+Anlamlı değil.
+
+
+Time = 5: ATT(g,t) = 0.4203*, [0.2609, 0.5798]
+
+Müdahale başladığında anlamlı ve pozitif (yaklaşık 0.42 birim).
+
+
+Yorum: Etki, müdahale sonrası (5. dönemde) belirgin hale geliyor. "nevertreated" ile (0.0848, -0.0134, 0.0545, 0.4203) karşılaştırıldığında, erken dönem etkileri daha dengeli, bu kontrol grubunun genişlemesiyle uyumlu.
+
+G = 5 Kohortu (5. dönemde müdahaleye başlayan 75 birim):
+
+Time = 2: ATT(g,t) = 0.1196*, [0.0514, 0.1877]
+
+Müdahale öncesi anlamlı bir etki (yaklaşık 0.12 birim, beklenti etkisi olabilir).
+
+
+Time = 3: ATT(g,t) = 0.0067, [-0.1309, 0.1443]
+
+Anlamlı değil.
+
+
+Time = 4: ATT(g,t) = -0.0425, [-0.2478, 0.1629]
+
+Anlamlı değil.
+
+
+Time = 5: ATT(g,t) = 0.1567, [-0.0097, 0.3231]
+
+Sınırda anlamlı değil.
+
+
+Yorum: 2. dönemde pozitif etki var, ancak müdahale sonrası (5. dönemde) etkisi sınırlı. "nevertreated" ile (0.1245*, -0.0038, -0.0425, 0.1567) karşılaştırıldığında, Time = 2’deki etki biraz daha düşük ve Time = 5’te güven aralığı sıfıra daha yakın.
+
+Genel Gözlem:
+
+**Müdahale Etkisi:** Müdahale sonrası dönemlerde (özellikle Time >= G) etkiler artıyor. G = 2 ve G = 3 için 5. dönemde sırasıyla 0.6942 ve 0.5563 gibi yüksek değerler görülüyor.
+
+**Negatif/Sıfıra Yakın Etkiler:** Müdahale öncesi veya erken dönemde sınırlı (örneğin, G = 4, Time = 3).
+
+**Anlamlılık:** * ile işaretli etkiler, güven aralığının sıfırı kapsamadığı durumlarda görülüyor.
+
+**Karşılaştırma:** "nevertreated" ile karşılaştırıldığında, erken dönem etkileri (Time < G) biraz daha dengeli, bu da "notyettreated" kontrol grubunun müdahale alacak birimlerin erken dönem verilerini içermesiyle açıklanabilir.
+
+Aşağıda sonuçların görsellştirilmesi bulunmaktadır.
+
+```{r eval=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+ggdid(csdid_result_nyt)
+```
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
+p1 <- ggdid(csdid_result_nyt) +
+  theme(
+    axis.text = element_text(size = 5),
+    axis.title = element_text(size = 14),
+    legend.text = element_text(size = 12)
+  )
+
+print(p1)
+```
+
+### Notyettreated Yönteminde Dinamik Etkiler Analizi
+
+Kontrol grubunun "notyettreated" seçildiği durumda dinamik müdahale etkileri hesaplanmıştır. Bu analiz müdahalenin zamanla nasıl evrildiğini göstermektedir. 
+
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
+# Dynamic etkileri hesapla (notyettreated sonuçları üzerinden)
+agg_dynamic_nyt <- aggte(csdid_result_nyt, type = "dynamic")
+
+# Sonuçları özetle
+summary(agg_dynamic_nyt)
+
+```
+Toplam Ortalama Müdahale Etkisi: 0.4217*, [0.3546, 0.4888], tüm dinamik etkilerin ağırlıklı ortalaması.
+
+**Event Time = -3:** ATT = 0.1196*, [0.0540, 0.1851]
+
+Müdahale öncesi 3. dönem.
+
+Anlamlı ve pozitif bir etki (yaklaşık 0.12 birim). Paralel trendler varsayımıyla (p = 0.46549) çelişebilir gibi görünüyor, ancak bu, "notyettreated" kontrol grubunun genişlemesiyle erken dönem varyasyonlarından kaynaklanabilir. Kovaryatlar (X1, X2) bu etkiyi açıklayabilir.
+
+
+**Event Time = -2:** ATT = 0.0343, [-0.0172, 0.0858]
+
+Müdahale öncesi 2. dönem.
+
+Anlamlı değil, sıfır etrafında. Paralel trendler varsayımını destekler.
+
+
+**Event Time = -1:** ATT = -0.0446, [-0.1394, 0.0503]
+
+Müdahale öncesi 1. dönem.
+
+Anlamlı değil, sıfır etrafında. Paralel trendler varsayımıyla uyumlu.
+
+
+**Event Time = 0:** ATT = 0.1432*, [0.0804, 0.2061]
+
+Müdahale başlangıcı.
+
+Anlamlı ve pozitif bir etki (yaklaşık 0.14 birim). Müdahalenin hemen etkili olmaya başladığını gösterir.
+
+
+**Event Time = 1:** ATT = 0.3352*, [0.2522, 0.4183]
+
+Müdahale sonrası 1. dönem.
+
+Anlamlı ve pozitif, etki artıyor (yaklaşık 0.34 birim).
+
+
+**Event Time = 2:** ATT = 0.5140*, [0.3885, 0.6396]
+
+Müdahale sonrası 2. dönem.
+
+Daha güçlü bir etki (yaklaşık 0.51 birim).
+
+
+**Event Time = 3:** ATT = 0.6942*, [0.5231, 0.8654]
+
+Müdahale sonrası 3. dönem.
+
+En yüksek etki (yaklaşık 0.69 birim), kümülatif bir etkiyi işaret ediyor.
+
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
+# Dinamik etkileri görselleştir
+ggdid(agg_dynamic_nyt)
+```
+Etkinin zamanla artması (0.1432’den 0.6942’ye), müdahalenin uzun vadede daha etkili olduğunu gösteriyor. Yeşil dönüşüm yardımları, 3. yılda maksimum fayda sağlıyor gibi, bu da kümülatif bir etki oluştuğunu gösteriyor. Desteklerin en az 3 yıl uygulanması, etkilerin maksimuma ulaşması için gerekli olabilir.
+
+
+### Notyettreated Yönteminde Grup Etkileri Analizi
+
+Kontrol grubunun "notyettreated" seçildiği durumda grup etkileri hesaplanmıştır. Bu analiz müdahalenin gruplara göre nasıl deiştiğini göstermektedir. 
+
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
+# Group etkileri hesapla (notyettreated sonuçları üzerinden)
+agg_group_nyt <- aggte(csdid_result_nyt, type = "group")
+
+# Sonuçları özetle
+summary(agg_group_nyt)
+```
+
+Overall ATT: 0.2861*, [0.2133, 0.3589], tüm grup etkilerinin ağırlıklı ortalaması.
+
+**Group = 2:** ATT = 0.3963*, [0.3289, 0.4636]
+
+En yüksek etki (yaklaşık 0.40 birim), erken kohort avantajı.
+
+
+**Group = 3:** ATT = 0.3412*, [0.2711, 0.4114]
+
+İkinci en yüksek etki (0.34 birim), erken ama 2’den sonra.
+
+
+**Group = 4:** ATT = 0.2429*, [0.0945, 0.3914]
+
+Orta seviye etki (0.24 birim), daha geç kohort.
+
+
+**Group = 5:** ATT = 0.1567*, [0.0022, 0.3113]
+
+En düşük etki (0.16 birim), sınırda anlamlı, geç kohort.
+
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
+# Group etkileri görselleştir
+ggdid(agg_group_nyt)
+```
+**Grafik Yorumu**
+
+X-ekseninde ATT (0’dan 0.5’e), Y-ekseninde Group (2’den 5’e).
+Noktalar tahmini etkileri, yanındaki çizgiler %95 güven aralıklarını gösterir.
+Etki, 2’den 5’e azalıyor; güven aralıkları 5’te daha geniş.
+
+Anlamı
+
+Heterojenlik: Erken kohortlar (G=2, 0.3963) geç kohortlara (G=5, 0.1567) göre daha fazla fayda görüyor. Zamanlama önemli.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# References

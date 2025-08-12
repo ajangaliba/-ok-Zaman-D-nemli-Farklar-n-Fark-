@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Aslıhan Ç.">
+<meta name="dcterms.date" content="2025-08-12">
+
+<title>Çok Zaman Dönemli Farkların Farkı – MultipleTimePeriods</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-991b1886d3c685c7aa2b62b80640c7af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Çok Zaman Dönemli Farkların Farkı</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Aslıhan Ç. </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2025-08-12</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="çok-zaman-dönemli-farkların-farkı" class="level1">
+<h1>Çok Zaman Dönemli Farkların Farkı</h1>
+<p>Devlet müdahalelerinin etkilerini ölçmek amacıyla genellikle <em>Farkların Farkı (DiD)</em> yöntemi kullanılır. Bu yöntemde, uygulanan devlet yardımı gibi bir müdahale ya da politikanın nedensel etkisinin tahmininde, müdahale ve kontrol grubundan oluşan iki grup ve müdahale öncesi ve sonrasını ifade eden iki zaman dönemi kullanılır. Karşılaştırma amacıyla seçilen grupların müdahale olmasaydı zaman içindeki değişiminin aynı olacağını ileri süren paralel trendler varsayımın sağlanıp sağlanmadığının tespiti önem taşır.</p>
+<p>Geleneksel DiD yöntemi, iki grup (müdahale ve kontrol) ve iki zaman dönemi (müdahale öncesi ve sonrası) kullanarak bir politikanın nedensel etkisini tahmin eder. Matematiksel olarak şu şekilde ifade edilir:</p>
+<p><span class="math inline">\(Y_{it} = \alpha + \beta (T_i \cdot P_t) + \gamma T_i + \delta P_t + \epsilon_{it}\)</span></p>
+<p>Bu ifadede;</p>
+<p><span class="math inline">\(Y_{it}\)</span>: Birim <span class="math inline">\(i\)</span>’nin zaman <span class="math inline">\(t\)</span>’deki sonucunu,</p>
+<p><span class="math inline">\(T_i\)</span>: Müdahale alma durumunu (1: müdahale grubu, 0: kontrol grubu),</p>
+<p><span class="math inline">\(P_t\)</span>: Zamanın ne olduğunu (1: müdahale sonrası, 0: müdahale öncesi),</p>
+<p><span class="math inline">\(\beta\)</span>: Müdahalenin etkisini (ortalama müdahale etkisi, ATT),</p>
+<p><span class="math inline">\(\epsilon_{it}\)</span>: Hata terimini</p>
+<p>temsil etmektedir.</p>
+<p>Farkların farkı (DiD) yöntemi, bir müdahalenin etkisini değerlendirmek için müdahale grubunun müdahale sonrası sonuç değişimini, kontrol grubunun sonuç değişimiyle karşılaştırarak <span class="math inline">\(\beta\)</span> parametresini tahmin eder. Örneğin, kırsal kalkınmayı teşvik amacıyla devlet yardımı alan kırsal bölgelerdeki firmaların yatırım miktarındaki değişim, benzer sosyo-ekonomik özelliklere sahip ancak yardım almayan bölgelerdeki firmaların yatırım miktarlarında meydana gelen değişimle karşılaştırılabilir. Bu yöntem, müdahalenin (örneğin, devlet yardımı) nedensel etkisini izole etmeyi amaçlamaktadır.</p>
+<section id="geleneksel-farkların-farkı-did-yöntemi" class="level2">
+<h2 class="anchored" data-anchor-id="geleneksel-farkların-farkı-did-yöntemi">Geleneksel Farkların Farkı (DiD) Yöntemi</h2>
+<p>Geleneksel DiD yöntemi, yalnızca iki zaman dönemi (müdahale öncesi ve sonrası) ve sabit müdahale zamanlaması gibi sınırlamalara sahiptir. Bu sınırlamalar, özellikle karmaşık veri yapılarında (örneğin, farklı zamanlarda müdahale alan birimler veya bölgesel şoklar) yanlı tahminlere yol açabilir. Örneğin, depremden etkilenen Hatay ilinde uygulanan bir devlet yardımı programının etkisini değerlendirmek için, benzer sosyo-ekonomik özelliklere sahip ancak depremden etkilenmeyen iller (örneğin, Konya veya Kayseri) kontrol grubu olarak seçilebilir. Ancak, depremin neden olduğu üretim kesintileri, altyapı hasarı ve iş gücü kaybı gibi bölgesel şoklar, yardımın etkisini doğrudan etkileyebilir ve paralel trend varsayımını (common trends assumption) bozabilir. Bu tür şoklar, yalnızca deprem yılında değil, takip eden yıllarda da ekonomik durgunluk gibi uzun vadeli etkiler yaratabilir ve bu durum seri korelasyon sorununa yol açar. Geleneksel iki zamanlı DiD modelleri, bu tür seri korelasyonlu şokları yeterince hesaba katamayabilir. <span class="citation" data-cites="inbook">(<a href="#ref-inbook" role="doc-biblioref">Angrist &amp; Pischke, 2009</a>)</span></p>
+<p>Özetle, geleneksel DiD’in sınırlamaları şunlardır:</p>
+<p><strong>Tek Zamanlı Müdahale:</strong> Tüm birimler aynı dönemde müdahale alır.</p>
+<p><strong>Paralel Eğilimler Varsayımı:</strong> Müdahale olmasaydı, grupların sonuçlarının benzer bir trend izleyeceği varsayılır. Bu varsayım, dışsal şoklar (örneğin, deprem, pandemi) nedeniyle bozulabilir.</p>
+<p><strong>Seri Korelasyon:</strong> Uzun vadeli etkiler veya bölgesel şoklar hesaba katılamaz.</p>
+</section>
+<section id="çok-dönemli-did-yöntemi" class="level2">
+<h2 class="anchored" data-anchor-id="çok-dönemli-did-yöntemi">Çok Dönemli DiD Yöntemi</h2>
+<p>Çoklu zaman dönemli DiD yöntemleri, bu sorunları aşmada önemli bir çözüm sunar. Birden fazla zaman dilimi (örneğin, deprem öncesi 2020-2022 ve sonrası 2023-2024 yılları) kullanılarak, müdahale ve kontrol gruplarının geçmiş eğilimleri daha iyi kontrol edilebilir. Bu yaklaşım, deprem veya COVID-19 gibi zamana veya mekana özgü şokların etkisini zaman içinde dengeleyerek daha sağlam tahminler sağlamaktadır. Ayrıca, çoklu zaman dönemleri, seri korelasyonun varlığını modelleyerek (örneğin, il-yıl düzeyinde kümelenmiş standart hatalar kullanılarak) daha güvenilir nedensel çıkarımlar yapılmasına olanak tanımaktadır. <span class="citation" data-cites="inbook">(<a href="#ref-inbook" role="doc-biblioref">Angrist &amp; Pischke, 2009</a>)</span></p>
+<p>Çoklu zaman dilimlerinde farkların farkları (DiD) yöntemi, müdahale öncesi ve sonrası dönemlere ait verileri uzun bir zaman aralığında toplayarak analiz eden ve zaman serileriyle yakından ilişkili bir ekonometrik yaklaşımdır. Zaman serileri, bir değişkenin farklı zaman noktalarındaki gözlemlerini temsil eden veri kümeleridir ve bu veriler günlük, aylık, çeyreklik veya yıllık bazda toplanabilmektedir. <span class="citation" data-cites="DAMODAR">(<a href="#ref-DAMODAR" role="doc-biblioref">Damodar N. Guajarati, 2009</a>)</span> Çoklu zaman dilimlerinde DiD, bir veya daha fazla değişkenin zaman içindeki değişimini izleyerek, müdahalenin uzun vadeli ve dinamik etkilerini değerlendirme imkanı sunmaktadır. Bu yöntem, uzunlamasına (longitudinal) verilerden faydalanarak müdahalenin zaman içindeki etkilerini analiz etme konusunda geleneksel DiD yöntemine kıyasla önemli avantajlar sağlamaktadır.</p>
+<p>Geleneksel DiD yöntemi, yalnızca tek bir müdahale öncesi ve sonrası dönemi dikkate alarak paralel eğilimler varsayımının (common trends assumption) geçerliliğini test etmeyi zorlaştırmaktadır. Bu tasarım, müdahalenin zaman içindeki dinamik etkilerini veya politikaların sürdürülebilirliğine ilişkin bilgileri yeterince ortaya koyamamaktadır. Ayrıca, farklı zamanlarda müdahaleden etkilenen birimleri analize dahil etmek mümkün değildir ve pandemi, ekonomik kriz veya doğal afetler gibi dışsal şoklar tahminlerde yanlılıklara yol açabilmektedir. <span class="citation" data-cites="inbook">(<a href="#ref-inbook" role="doc-biblioref">Angrist &amp; Pischke, 2009</a>)</span> Buna karşılık, çoklu zaman dilimlerinde DiD yöntemi, birden fazla zaman dönemini kapsayan verilerle çalışarak şu avantajları sunmaktadır:</p>
+<p><strong>1. Paralel Eğilimler Varsayımının Test Edilmesi:</strong> Çoklu zaman dönemleri, müdahale öncesi dönemlerde müdahale ve kontrol gruplarının eğilimlerinin paralel olup olmadığını değerlendirme imkanı sağlamaktadır, böylece varsayımın geçerliliği daha iyi test edilebilmektedir.</p>
+<p><strong>2. Dinamik Etkilerin Analizi:</strong> Müdahalenin etkisinin zaman içinde nasıl değiştiği (örneğin, kısa vadeli ve uzun vadeli etkiler) modellenebilmektedir.</p>
+<p><strong>3. Farklı Zamanlarda Müdahale:</strong> Farklı birimlerin farklı zamanlarda müdahaleye maruz kaldığı durumlar (örneğin, kademeli olarak uygulanan politikalar) analize dahil edilebilmektedir.</p>
+<p><strong>4. Dışsal Şokların Kontrolü:</strong> Pandemi, ekonomik kriz veya deprem gibi zamana veya mekana özgü şokların etkisi, daha fazla zaman dilimi kullanılarak dengelebilmektedir ve seri korelasyon hesaba katılarak daha sağlam tahminler elde edilebilmektedir.</p>
+<p>Yukarıda sayılı avantajlar, çoklu zaman dilimlerinde DiD yöntemini, devlet müdahalelerinin veya politikaların etkilerini değerlendirmede daha esnek ve güvenilir bir araç haline getirmektedir.</p>
+<p>Zaman serilerinin kullanımı, gözlem birimlerinin (birey, grup, şehir, firma gibi) zaman içindeki değişimlerini bir araya getirerek müdahalenin uzun vadeli etkilerini inceleme imkanı sunar. Örneğin, bir devlet yardımının uygulanmasından hemen sonraki etkilerinin yanı sıra, takip eden yıllarda devam eden etkiler de analiz edilebilir. Çoklu zaman dilimlerinde DiD, uzun bir zaman aralığını kapsayan verilerle grupların eğilimlerini daha iyi karşılaştırır, müdahalenin zaman içindeki dinamik etkilerini gözlemler ve farklı zamanlarda uygulanan politikaları değerlendirmede esneklik sağlar. Örneğin, negatif bir dışsallığı azaltmak amacıyla enerji tüketimini artırmayı hedefleyen bir devlet yardımının ilk yıldaki etkisi ile sonraki yıllardaki etkileri karşılaştırılabilir. Ayrıca, daha büyük bir örneklemle çalışarak istatistiksel gücü artırır ve dışsal şokların (örneğin, deprem veya pandemi) uzun vadeli etkilerinden kaynaklanan yanlılıkları azaltır. <span class="citation" data-cites="inbook">(<a href="#ref-inbook" role="doc-biblioref">Angrist &amp; Pischke, 2009</a>)</span></p>
+<p>Tarihsel olarak, çoklu zaman dilimlerinde DiD yönteminin temelleri, uzunlamasına (longitudinal) verilerin kullanıldığı erken çalışmalarda atılmıştır. Örneğin, Ashenfelter (1978), The Review of Economics and Statistics dergisinde yayımlanan Estimating the Effect of Training Programs on Earnings başlıklı makalesinde, 1960’ların sonu ve 1970’lerin başında ABD’de uygulanan işgücü eğitim programlarının etkilerini incelemiştir. Bu çalışma, programa katılan bireylerin kazançlarını, katılmayan benzer bireylerin kazançlarıyla karşılaştırmış ve sistematik farklılıkları kontrol etmek için bir kontrol grubu oluşturmuştur. Eğitim programlarının katılımcıların kazançlarını artırdığı sonucuna ulaşılmış, ancak bu çalışma geleneksel bir öncesi-sonrası karşılaştırmasına dayanmış ve paralel eğilimler varsayımını açıkça test etmemiştir. <span class="citation" data-cites="ASHENFELTER">(<a href="#ref-ASHENFELTER" role="doc-biblioref">Ashenfelter, 1978</a>)</span></p>
+<p>İlerleyen yıllarda, Ashenfelter ve Card (1985), yine The Review of Economics and Statistics dergisinde yayımlanan Using the Longitudinal Structure of Earnings to Estimate the Effect of Training Programs başlıklı makalesinde, işgücü eğitim programlarının etkilerini daha uzun bir zaman diliminde incelemiştir. Sabit etkiler (fixed effects) modeli kullanılarak, bireylerin gözlemlenemeyen ve zamanla değişmeyen özellikleri kontrol altına alınmış, böylece eğitimin kazançlar üzerindeki etkisi daha doğru bir şekilde tahmin edilmiştir. Bu çalışma, bireylerin kendi içindeki değişimlere odaklanarak, eğitim öncesi ve sonrası kazanç farklarını analiz etmiş ve eğitimin etkisinin katılımcıların önceki iş deneyimi veya eğitim seviyesi gibi özelliklerden etkilendiğini göstermiştir. <span class="citation" data-cites="ASHENFELTERCARD">(<a href="#ref-ASHENFELTERCARD" role="doc-biblioref">Ashenfelter &amp; Card, 1984</a>)</span> Her ne kadar bu çalışma doğrudan DiD yöntemini kullanmasa da, longitudinal verilerin kullanımı, çoklu zaman dilimlerinde DiD yönteminin gelişimine zemin hazırlamıştır.</p>
+<p>Çoklu zaman dilimlerinde DiD yönteminin açık bir uygulaması, Jacobson, LaLonde ve Sullivan (1993) tarafından The American Economic Review dergisinde yayımlanan Earnings Losses of Displaced Workers başlıklı makalesinde görülmektedir. Pennsylvania’daki idari verilerden yararlanılarak, işten çıkarılan çalışanların kazanç kayıpları çeyreklik verilerle analiz edilmiştir. Çoklu zaman dilimlerinde DiD yöntemi, işten çıkarma öncesi ve sonrası dönemlerde müdahale ve kontrol gruplarının kazançlarını karşılaştırmış ve paralel eğilimler varsayımını birden fazla dönemle test ederek daha sağlam sonuçlar elde etmiştir. Müdahalenin zamanla değişen etkileri, kukla değişkenler kullanılarak modellenmiş ve kazanç kayıplarının dinamik yapısı ortaya konmuştur. <span class="citation" data-cites="JACOBSON">(<a href="#ref-JACOBSON" role="doc-biblioref">Jacobson et al., 1993</a>)</span></p>
+<section id="sabit-etkiler-heterojen-etkiler-ve-csdid" class="level3">
+<h3 class="anchored" data-anchor-id="sabit-etkiler-heterojen-etkiler-ve-csdid">Sabit Etkiler, Heterojen Etkiler ve CSDID</h3>
+<p>Geleneksel Farkların Farkları (DiD) yöntemi, sabit etkiler (fixed effects) modelleriyle sıkça ilişkilendirilir. Sabit etkiler, birimlere (örneğin, bireyler, firmalar veya bölgeler) özgü, zamanla değişmeyen gözlemlenemeyen özellikleri kontrol etmek için kullanılır. Bir şehrin tarımsal verimliliği, bireysel yetenek, firma kültürü gibi her birimin kendine özgü, zamanla değişmeyen özelliklerine sabit etkiler denir ve bu özellikler modellenerek bağımlı değişken üzerindeki etkileri izole edilir. Çoklu zaman dönemli DiD yöntemleri, bu sabit etkileri daha esnek bir şekilde ele alarak, özellikle değişken müdahale zamanlaması (staggered treatment timing) içeren durumlarda daha sağlam tahminler sunar.</p>
+<p>Sabit etkiler modeli, birim ve zaman etkilerini kullanılarak basit DiD modelini genişletir ve genellikle şu şekilde ifade edilir:</p>
+<p><span class="math inline">\(Y_{it} = \alpha_i + \lambda_t + \beta D_{it} + \epsilon_{it}\)</span></p>
+<p><span class="math inline">\(Y_{it}\)</span>: Birim $i$’nin zaman $t$’deki bağımlı değişkeni.</p>
+<p><span class="math inline">\(\alpha_i\)</span>: Birime özgü sabit etkiler.</p>
+<p><span class="math inline">\(\lambda_t\)</span>: Zamana özgü sabit etkiler.</p>
+<p><span class="math inline">\(D_{it}\)</span>: Müdahale alma durumu (1 = müdahale aldı, 0 = almadı).</p>
+<p><span class="math inline">\(\beta\)</span>: Müdahale etkisi (ATT).</p>
+<p>Bu model, iki yönlü sabit etkiler (two-way fixed effects, TWFE) olarak bilinir ve geleneksel DiD analizlerinde yaygın olarak kullanılır. Bu model birimlerin ve zaman dönemlerinin müdahale etkisini birleştirerek tek bir <span class="math inline">\(\beta\)</span> tahmini üretir. Ancak, Callaway ve Sant’Anna (2021) tarafından vurgulandığı üzere, TWFE modelleri, farklı zamanlarda, farklı yerlerde müdahale alan birimler (staggered adoption) söz konusu olduğunda negatif ağırlık sorunu (negative weighting problem) ve yasak karşılaştırmalar (forbidden comparisons) gibi problemlere yol açabilir. Örneğin, zaten müdahale almış birimler, kontrol grubu olarak kullanıldığında, tahminlerde yanlılığa neden olabilir. Negatif ağırlık sorunu, TWFE modelinde bazı birimlerin veya zaman dönemlerinin müdahale etkisinin tahmininde negatif ağırlıklar alması durumu ortaya çıkabilir. Negatif ağırlıklar, tahmin edilen müdahale etkisinin yanlış ya da yanıltıcı olmasına neden olabilir çünkü bazı karşılaştırmalar kademeli müdahale alma durumlarında mantıksız veya “yasak” duruma gelir. Çoklu zaman dönemli DiD, bu sorunları çözmek için “temiz” kontrol grupları (henüz müdahale almamış veya hiç almayacak birimler) kullanır ve grup-zaman bazında müdahale etkilerini ((ATT(g,t))) ayrı ayrı tahmin eder. <span class="citation" data-cites="CALLAWAY2021200">(<a href="#ref-CALLAWAY2021200" role="doc-biblioref">Callaway &amp; Sant’Anna, 2021</a>)</span></p>
+<p><strong>Heterojen etkiler</strong>, müdahalenin farklı gruplar veya zaman dönemleri için farklı sonuçlar doğurduğunu ifade eder. Örneğin, bir devlet yardımının kırsal bölgelerdeki küçük firmalar üzerindeki etkisi, büyük firmalara kıyasla farklı olabilir. Çoklu zaman dönemli DiD, bu heterojenliği analiz etmek için güçlü bir araçtır. Callaway ve Sant’Anna (2021), grup-zaman müdahale etkilerinin ATT(g,t) tahmin edilmesiyle, müdahalenin farklı zamanlarda veya farklı birimler için nasıl değiştiğini incelemeyi mümkün kılar.</p>
+</section>
+<section id="csdid-çok-zaman-dönemli-farkların-farkının-uygulanması" class="level3">
+<h3 class="anchored" data-anchor-id="csdid-çok-zaman-dönemli-farkların-farkının-uygulanması">CSDID : Çok Zaman Dönemli Farkların Farkının Uygulanması</h3>
+<p>CSDID, Callaway ve Sant’Anna’nın (2021) çoklu zaman dönemli Difference-in-Differences (DiD) yöntemini uygulamak için geliştirilmiş bir Stata modülüdür. Rios-Avila, Callaway ve Sant’Anna (2023) tarafından tanıtılan bu yöntem, karmaşık veri yapılarında grup-zaman müdahale etkilerini <span class="math inline">\(ATT(g,t)\)</span> hesaplamayı kolaylaştırır. CSDID, farklı müdahale zamanlamalarını (staggered adoption), heterojen etkileri ve koşullu paralel trendler varsayımını destekler. Ayrıca, dinamik etkileri (müdahale sonrası dönemlere göre etkiler) ve grup bazlı etkileri analiz etme imkanı sunar. CSDID’nin kullanıcı dostu arayüzü, uygulayıcıların karmaşık ekonometrik modelleri hızlıca uygulamasına olanak tanır <span class="citation" data-cites="RİOS">(<a href="#ref-RİOS" role="doc-biblioref">Rios-Avila et al., 2021</a>)</span>. Ancak, bu yöntem R’de “did” paketi kullanılarak da uygulanabilir ve aşağıda bu bağlamda açıklanacaktır.</p>
+<section id="csdidin-matematiksel-temeli" class="level4">
+<h4 class="anchored" data-anchor-id="csdidin-matematiksel-temeli">CSDID’in Matematiksel Temeli</h4>
+<p>CSDID Callaway ve Sant’anna’nın (2021) çok zaman dönemli DiD yöntemini uygulamak için geliştirilmiş bir Stata modülüdür ve Rios- Avila, Callaway ve Sant’Anna (2023) tarafından tanıtılmıştır. KArmaşık veri yapılarında grup-zaman müdahale etkilerini (ATT(g,t)) hesaplamayı kolaylaştırır.<span class="citation" data-cites="RİOS">(<a href="#ref-RİOS" role="doc-biblioref">Rios-Avila et al., 2021</a>)</span> CSDID’in temel özellikleri şunlardır:</p>
+<ol type="1">
+<li><p>Farklı müdahale zamanlamalarını destekleme: Farklı zamanlarda müdahale alan birimlerin (staggered adoption) bulunduğu durumlarda (örneğin 2018’de yardım alan ileer ile 2020’de yardım alan iller), grup-zaman müdahale etkilerini doğru bir şekilde tahmin eder.</p></li>
+<li><p>Heterojen etkilerin analizi: Müdahale etkilerinin farklı gruplar ve zaman dönemleri için nasıl değiştiğini incelemeye olanak tanır.</p></li>
+<li><p>Koşullu paralel trendler varsayımı: Paralel trendler varsayımına göre müdahale olmasaydı, müdahale ve kontrol grupları, bazı özellikler (örneğin, nüfus veya gelir) dikkate alındığında, zaman içinde benzer değişimle gösterirdi. Kovaryetler (bir istatistiksel modelde bağımlı değişkeni etkileyebilecek kontrol edilmesi gereken açıklayıcı değişkenlerdir, ekonometride genellikle gözlemlenen özellikleri temsil eder; örneğin yaş, gelir eğitim seviyesi vb.) dikkate alındığında paralel trendler varsayımını destekler, böylece daha gerçekçi analizler sağlar.</p></li>
+<li><p>Dinamik etkilerin hesaplanması: Müdahale sonrası dönemlere göre etkileri analiz eder. (1 yıl sonrası, 2 yıl sonrası gibi)</p></li>
+<li><p>Grup bazlı etkilerin analizi: Farklı müdahale zamanlarına sahip gruplar için ayrı ayrı tadavi etkilerini hesaplar.</p></li>
+<li><p>Kullanıcı dostu arayüzü: Karmaşık ekonometrik modellerin hızlı ve kolay bir şekilde uygulanmasını sağlar. <span class="citation" data-cites="RİOS">(<a href="#ref-RİOS" role="doc-biblioref">Rios-Avila et al., 2021</a>)</span></p></li>
+</ol>
+<p>Çok zaman dönemli DiD yöntemi, bir müdahalenin (devlet yardımının) etkisini, farklı gruplar ve zamanlar için ayrı ayrı hesaplar. Bu yöntemin temelinde, grup-zaman müdahale etkisi (Avarage Treatment Effect for the Treated, ATT(g,t)) adı verilen bir kavram yatmaktadır. Bu etki, belirli bir grup (g) ve zaman diliminde (t) müdahalenin sonucunu ölçer. Bu yöntem basitçe müdahalenin farklı zamanlarda farklı gruplar üzerindeki etkisini anlamamızı sağlar.</p>
+<p>(müdahale etkisini grup (g) ve zaman (t) bazında tanımlar. Grup-zaman müdahale etkisi (Avarage Treatment Effect for the Treated) ATT(g,t) aşağıdaki gibi ifade edilir.</p>
+<p><span class="math inline">\(ATT(g,t) = E[Y_t(1) - Y_t(0) | G = g]\)</span></p>
+<ul>
+<li><p><span class="math inline">\(Y_t(1)\)</span>: Müdahale sonrası bir grupta meydana sonuçtur. (örneğin, devlet yardımı sonucunda firmaların yaptığı yatırım miktarı)</p></li>
+<li><p><span class="math inline">\(Y_t(0)\)</span>: Aynı grupta müdahale olmasaydı elde edilecek sonuçtur.</p></li>
+<li><p><span class="math inline">\(G = g\)</span> : Belirli bir zamanda müdahale alan gruptur. (örneğin 2022’de)</p></li>
+</ul>
+<p>Bu formül, müdahalenin belirli bir grup ve zaman için ne kadar fark yarattığını ölçer, Örneğin 2022’de devlet yardımı alan bir bölgedeki firmaların yatırım miktarı, yadım almamış olsalardı ne kadar yatırım yapacaklardı sorusuna karşılık gelir.</p>
+<p>Bu yöntemin çalışması için temel bir varsayım olan paralel trendler varsayımının sağlanması gerekir. Paralel trendler varsayımı, müdahale olmasa dahi müdahale alan (örneğin, yardım alan bölgeler) ve almayan grupların ortalama sonuçlarının (örneğin, yatırım miktarı) zaman içinde benzer bir eğilim göstereceğini varsayar. Yani müdahale olmasaydı müdahale alan ve almayan grupların benzer bir trend izleyecğini ifade eder.</p>
+<p>Eğer gruplar arasında bazı farklılıklar varsa, örneğin bölgelerin nüfusu ya da ekonomik durumu farklıysa bu farklılıkları kontrol etmek için koşullu paralel trendler varsayımı kullanılır. Bu varsayım, şu şekilde ifade edilir:</p>
+<p><span class="math inline">\(E[Y_t(0) - Y_{t-1}(0) | X, G = g] = E[Y_t(0) - Y_{t-1}(0) | X, G = 0]\)</span></p>
+<p><span class="math inline">\(Y_t(0)\)</span>: Müdahale gerçekleşmediği durumda, bir birimin zaman <span class="math inline">\(t\)</span>’deki potansiyel sonucunu ifade eder. CSDiD yöntemi, bu potansiyel sonucu tahmin etmek için Sonuç Regresyonu (Outcome Regression), Ters Olasılık Ağırlıklandırması (Inverse Probability Weighting, IPW) ve Çift Sağlam (Doubly Robust) tahminleme stratejilerini kullanır.</p>
+<ul>
+<li>Sonuç regresyonu (outcome regression) yöntemi, kontrol grubunun gözlemlerini kullanarak <span class="math inline">\(Y_t(0)\)</span> için bir regresyon modeli oluşturur. Literatürde bu modele θ₀(x)* olarak da atıfta bulunulur. Model:</li>
+</ul>
+<p><span class="math display">\[Y_t(0) = f(X; \beta) + \epsilon\]</span></p>
+<p>Burada</p>
+<p><span class="math inline">\(f(X; \beta)\)</span>: Kovaryetlere (<span class="math inline">\(X\)</span>) bağlı bir regresyon fonksiyonudur (örneğin, lineer regresyon).</p>
+<p><span class="math inline">\(\epsilon\)</span>: Hata terimi.</p>
+<p>Bu model, müdahale grubu (<span class="math inline">\(G = g\)</span>) için <span class="math inline">\(Y_t(0)\)</span>’ı tahmin etmede kullanılır.</p>
+<ul>
+<li><p>Ters olasılık ağırlıklandırması (inverse probability weighting, IPW) kullanılarak birimlerin müdahale alma olasılığı <span class="math inline">\(\hat p(X)\)</span> hesaplanır. Yani müdahale alan ve almayan birimler, bölge nüfusu, bölge geliri gibi özellikler açısından benzer hale getirilir ve müdahalenin etkisinin daha doğru ölçülmesi sağlanır.</p>
+<p>Bunun için her birimin müdahale alma olasılığı hesaplanır. Bu olasılık, kovaryetlere (nüfus, gelir düzeyi gibi) bağlıdır.</p>
+<p>Müdahale alan birimler (<span class="math inline">\(G = g\)</span>) için ağırlık, <span class="math inline">\(ω_i = 1/\hat p(X_i)\)</span> olarak hesaplanır, burada <span class="math inline">\(\hat{p}(X_i)\)</span>, müdahale alma olasılığıdır.</p>
+<p>Müdahale almayan birimler (<span class="math inline">\(G = 0\)</span>) için ağırlık, <span class="math inline">\(ω_i = 1/(1-\hat p(X_i))\)</span> olarak hesaplanır.</p>
+<p>Bu ağırlıklar, müdahale ve kontrol gruplarını kovaryetler bakımından dengeleyerek, sanki rastgele seçilmiş gibi davranmalarını sağlar.</p>
+<p>Kontrol grubunun ağırlıklandırılmış sonuçları kullanılarak, müdahale grubunun müdahale almasaydı ne olacağı <span class="math inline">\(Y_t(0)\)</span> tahmin edilir.</p></li>
+</ul>
+<p>IPW ile müdahale etkisi şu şekilde tahmin edilir:</p>
+<p><span class="math display">\[
+ATT_{IPW}(g,t) = E\left[ \frac{D_{g,t} \cdot Y_t}{\hat{p}(X)} - \frac{(1 - D_{g,t}) \cdot Y_t}{1 - \hat{p}(X)} \right]
+\]</span></p>
+<p>Burada:</p>
+<p><span class="math inline">\(D_{g,t}\)</span>: Müdahale göstergesi (1 = müdahale aldı, 0 = müdahale almadı).</p>
+<p><span class="math inline">\(Y_t\)</span>: Gözlemlenen sonuç (örneğin, yatırım miktarı).</p>
+<p><span class="math inline">\(\hat{p}(X)\)</span>: Kovaryetlere bağlı müdahale alma olasılığı.</p>
+<p>Bu formül, <span class="math inline">\(Y_t(0)\)</span>’ı kontrol grubunun ağırlıklandırılmış verilerinden tahmin eder.</p>
+<ul>
+<li><p>Çift sağlam (Doubly-Robust) yöntemi, sonuç regresyonu ve ters olasılık ağırlıklandırması yöntemlerini birleştirir. Bu yöntem, her iki modelden birinin yanlış birinin doğru olması durumunda bile doğru tahminler üretir, bu yüzden çift sağlam (doubly robust) olarak adlandırılır.</p>
+<p>Yani doubly-robust hem sonuçları modelleyerek hem de ağırlıklandırma yaparak $ Y_t(0)$’ı tahmin eder. Eğer modellerden biri yanlışsa da doğru sonuç alma şiansı yüksektir.</p></li>
+</ul>
+<p>Doubly-Robust yöntemi sonuç regresyonu ve ters olasılıklı ağırlıklandırmayı aşağıdaki gibi birleştirir:</p>
+<p><span class="math inline">\(ATT_{DR}(g,t) = E\left[ \frac{D_{g,t} (Y_t - \hat{m}(X))}{\hat{p}(X)} - \frac{(1-D_{g,t}) (Y_t - \hat{m}(X))}{1-\hat{p}(X)} + \hat{m}(X) \right]\)</span></p>
+<p>Burada:</p>
+<p><span class="math inline">\(\hat{m}(X)\)</span>: Sonuç regresyonu modelinden tahmin edilen <span class="math inline">\(E[Y_t(0)|X]\)</span>’dir.</p>
+<p><span class="math inline">\(\hat{p}(X)\)</span>: Propensity score.</p>
+<p>Bu formül, hem ağırlıklandırmayı hem de regresyon tahminini birleştirir.</p>
+</section>
+<section id="veri-yapısı-ve-analitik-tasarım" class="level4">
+<h4 class="anchored" data-anchor-id="veri-yapısı-ve-analitik-tasarım">Veri Yapısı ve Analitik Tasarım</h4>
+<p>Uygulanan politikaların zaman içindeki etkisini analiz etmek için kullanılan çok zamanlı DiD yöntemlerinde, veri <strong>panel veri</strong> yapısındadır. Panel veri yapısı, her bir gözlem biriminin (örneğin firma, şehir, kişi) birden fazla yıla ait gözlemi bulunduğunda oluşur.</p>
+<p>Devlet yardımı örneğinde ise, farklı şehirlerin bazıları 2022’de, bazıları ise 2023’te yardımı almıştır. Bazı şehirler ise hiç yardım almamıştır. Aşağıda örnek bir veri seti gösterilmektedir.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 9%">
+<col style="width: 15%">
+<col style="width: 17%">
+<col style="width: 21%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Şehir (i)</th>
+<th>Yıl (t)</th>
+<th>Yardım Durumu</th>
+<th>Yardım Yılı (G)</th>
+<th>İşsizlik Oranı (X)</th>
+<th>Kişi Başına Gelir (Y)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ankara</td>
+<td>2020</td>
+<td>0</td>
+<td>2022</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Ankara</td>
+<td>2021</td>
+<td>0</td>
+<td>2022</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Ankara</td>
+<td>2022</td>
+<td>1</td>
+<td>2022</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Ankara</td>
+<td>2023</td>
+<td>1</td>
+<td>2022</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Ankara</td>
+<td>2024</td>
+<td>1</td>
+<td>2022</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>İstanbul</td>
+<td>2020</td>
+<td>0</td>
+<td>2023</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>İstanbul</td>
+<td>2021</td>
+<td>0</td>
+<td>2023</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>İstanbul</td>
+<td>2022</td>
+<td>0</td>
+<td>2023</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>İstanbul</td>
+<td>2023</td>
+<td>1</td>
+<td>2023</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>İstanbul</td>
+<td>2024</td>
+<td>1</td>
+<td>2023</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>İzmir</td>
+<td>2020</td>
+<td>0</td>
+<td>0</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>İzmir</td>
+<td>2021</td>
+<td>0</td>
+<td>0</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>İzmir</td>
+<td>2022</td>
+<td>0</td>
+<td>0</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>İzmir</td>
+<td>2023</td>
+<td>0</td>
+<td>0</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>İzmir</td>
+<td>2024</td>
+<td>0</td>
+<td>0</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Gaziantep</td>
+<td>2020</td>
+<td>0</td>
+<td>0</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Gaziantep</td>
+<td>2021</td>
+<td>1</td>
+<td>2021</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Gaziantep</td>
+<td>2022</td>
+<td>1</td>
+<td>2021</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Gaziantep</td>
+<td>2023</td>
+<td>1</td>
+<td>2021</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Gaziantep</td>
+<td>2024</td>
+<td>1</td>
+<td>2021</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Konya</td>
+<td>2020</td>
+<td>0</td>
+<td>0</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Konya</td>
+<td>2021</td>
+<td>0</td>
+<td>0</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Konya</td>
+<td>2022</td>
+<td>0</td>
+<td>0</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Konya</td>
+<td>2023</td>
+<td>0</td>
+<td>0</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Konya</td>
+<td>2024</td>
+<td>0</td>
+<td>0</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Yardım Durumu</strong> değişkeni şehir o yıl devlet yardımından yararlanmışsa 1, yararlanmamışsa 0 olur.</p>
+<p><strong>Yardım Yılı (G)</strong> şehir yardım almışsa, ilk yardım aldığı yılı gösterir. Yani yardım alan birimin müdahale grubuna dahil olduğu ilk yıl, ait olduğu grubu oluşturur.</p>
+<p>Bu yapı, farklı şehirlerin farklı yıllarda müdahale aldığı, <strong>merdiven yapısı</strong> (staggered treatment) ile uyumludur. Bu örnekte en erken yardım 2021’de, en geç yardım ise 2023’te verilmiştir. İzmir ve Konya gibi hiç yardım almamış iller de bulunmaktadır ve analizde <strong>kontrol grubu</strong> olarak işlev görebilir.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Şehir</th>
+<th>2020</th>
+<th>2021</th>
+<th>2022</th>
+<th>2023</th>
+<th>2024</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gaziantep</td>
+<td>0</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Ankara</td>
+<td>0</td>
+<td>0</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>İstanbul</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>İzmir</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Konya</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Bu mantıkla oluşturulan bir veri setinin <em>panelview</em> fonksiyonu kullanılarak görselleştirilmesi sonucunda ise aşağıdakine benzer bir veri yapısı oluşur. Bu görselleştirme, analizde vurgusu yapılan merdiven yapısının da ortaya konmasını sağlar.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Bu grafik, veri setindeki birimlerin (id) müdahale durumunu (treat) zaman dönemleri (period) boyunca görselleştirir ve merdiven yapısını (staggered treatment) açıkça ortaya koyar. Her birimin hangi dönemde müdahaleye başladığını (örneğin, G = 1, 2, 3, 4, 5) renklerle belirtilmiş kohortlara göre gösterir, kontrol grubu (G = 0) ise müdahale almayan birimler olarak ayrılır. Grafik, müdahale öncesi ve sonrası dönemlerdeki dağılımı inceleyerek, paralel eğilimler varsayımını değerlendirmek için faydalı bir görsel araç sunar. Görüldüğü gibi analiz öncesi dönemi temsil eden 1. periyotta da 95 birim destek almaktadır. 2. periyotta 96 birim müdahale grubuna eklenirken 3. periyotta 89 birim destek almaya başlamıştır. Bunların müdahale almaya başladıkları periyot, aslında ait oldukları kohortları temsil etmektedir.</p>
+<p>Yöntemin R üzerindeki örnek bir uygulaması, rehberin uygulama örneklerine ilişkin kısmına eklenmiştir.</p>
+</section>
+</section>
+</section>
+</section>
+<section id="çok-dönemli-farkların-farkı-analizi-için-veri-setinin-hazırlanması" class="level1">
+<h1>Çok Dönemli Farkların Farkı Analizi İçin Veri Setinin Hazırlanması</h1>
+<p>Callaway ve Sant’Anna (2021) tarafından geliştirilen çok dönemli farklar-farkı (DiD) analizinin uygulanması için csdid fonksiyonuna uygun bir simüle edilmiş veri seti hazırlanmıştır. green1 veri seti, yeşil dönüşüm odaklı Ar-Ge çalışmalarının desteklenmesine yönelik bir örnek olarak tasarlanmıştır. Bu kısım, veri setinin yapısını, sütunlarını ve analiz için kullanımını açıklamaktadır.</p>
+<p>green1 veri seti, panel veri yapısında simüle edilmiş bir veri setidir ve 600 birey (id) ile 5 zaman dönemi (period) için toplam 3000 gözlem içerir. Veri seti, R programlama dilinde tidyverse kütüphanesi kullanılarak oluşturulmuştur. Yeşil dönüşüm bağlamında, birimler (örneğin, firmalar) farklı dönemlerde Ar-Ge teşviklerinden faydalanmış ve bu teşviklerin etkileri analiz edilmiştir.</p>
+<p>Veri seti aşağıdaki sütunları içerir:</p>
+<p><strong>1. id:</strong> Birim tanımlayıcısı. Her birime (örneğin, bir firmaya) benzersiz bir kimlik atar.</p>
+<ul>
+<li><p>Panel veri yapısında birimleri tanımlar. csdid fonksiyonunda idname = “id” olarak kullanılır.</p></li>
+<li><p>Örnek Değerler: 1, 2, 3, …, 600.</p></li>
+</ul>
+<p><strong>2. period:</strong></p>
+<ul>
+<li><p>Zaman dönemini temsil eder. 1’den 5’e kadar değer alır ve yıllar gibi düşünülebilir (örneğin, 2020, 2021, 2022, 2023, 2024 olarak etiketlenebilir).</p></li>
+<li><p>Panel veri yapısında zaman boyutunu tanımlar. csdid fonksiyonunda tname = “period” olarak kullanılır.</p></li>
+<li><p>Örnek Değerler: 1, 2, 3, 4, 5. Dönemler, isteğe bağlı olarak yıllarla (örneğin, 2020-2024) etiketlenebilir; bu, analizin yorumlanmasını kolaylaştırabilir.</p></li>
+</ul>
+<p><strong>3. G:</strong></p>
+<ul>
+<li><p>Müdahale grubunu (kohort) tanımlar. Callaway ve Sant’Anna (2021) makalesinde kohort, müdahalenin (örneğin, Ar-Ge teşviki) başladığı dönemi ifade eder. G, bir birimin müdahaleye ilk kez maruz kaldığı dönemi gösterir. G = 0, hiç müdahale almayan kontrol grubunu temsil eder.</p></li>
+<li><p>Gruplar:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 15%">
+<col style="width: 74%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>G = 1</td>
+<td>75 birim</td>
+<td>1. dönemde müdahaleye başlar.</td>
+</tr>
+<tr class="even">
+<td>G = 2</td>
+<td>53 birim</td>
+<td>2. dönemde müdahaleye başlar.</td>
+</tr>
+<tr class="odd">
+<td>G = 3</td>
+<td>124 birim</td>
+<td>3. dönemde müdahaleye başlar.</td>
+</tr>
+<tr class="even">
+<td>G = 4</td>
+<td>69 birim</td>
+<td>4. dönemde müdahaleye başlar.</td>
+</tr>
+<tr class="odd">
+<td>G = 5</td>
+<td>75 birim</td>
+<td>5. dönemde müdahaleye başlar.</td>
+</tr>
+<tr class="even">
+<td>G = 0</td>
+<td>204 birim</td>
+<td>hiç müdahale almaz (kontrol grubu, “nevertreated”).</td>
+</tr>
+</tbody>
+</table></li>
+<li><p>csdid fonksiyonunda gname = “G” olarak kullanılır ve kohort bazında grup-zaman müdahale etkilerini (ATT(g,t)) hesaplamayı sağlar.</p></li>
+<li><p>Örneğin, G = 2 olan bir birim, 2. dönemde müdahaleye başlar ve period &gt;= 2 için müdahale durumu (treat) 1 olur.</p></li>
+</ul>
+<p><strong>4. treat:</strong></p>
+<ul>
+<li><p>Müdahale durumunu gösterir. Bir birimin ilgili dönemde müdahaleye maruz kalıp kalmadığını belirtir.</p></li>
+<li><p>Müdahalenin olmadığı periyotlarda 0 değeri alırken müdahalenin bulunduğu periyotlarda 1 değeri alır.</p></li>
+<li><p>period = G olduğunda treat = 1, aksi takdirde treat = 0. Kontrol grubu (G = 0) için her zaman treat = 0.</p></li>
+<li><p>Görselleştirmelerde (örneğin, panelView) ve ek analizlerde kullanılır. csdid doğrudan G ve period’dan müdahale durumunu çıkarır, bu nedenle zorunlu değildir.</p></li>
+</ul>
+<p><strong>5. emp:</strong></p>
+<ul>
+<li><p>İstihdam düzeyini temsil eden sayısal bir değişken (firmanın çalışan sayısı).</p></li>
+<li><p>Logaritması (X1) kovaryat olarak analizde yer alır.</p></li>
+</ul>
+<p><strong>6. X1:</strong></p>
+<ul>
+<li><p>emp’nin doğal logaritması.</p></li>
+<li><p>csdid analizinde kovaryat olarak kullanılır ve bağımlı değişkendeki varyasyonu açıklamaya yardımcı olur.</p></li>
+</ul>
+<p><strong>7. prev_green_rd:</strong></p>
+<ul>
+<li><p>Müdahale öncesindeki Ar-Ge harcamalarını temsil eder. Bir birimin yeşil dönüşümle ilgili önceki yatırımlarını simüle eder.</p></li>
+<li><p>green1_rd’nin hesaplanmasında bir bileşen olarak kullanılır. Logaritması (X2) kovaryat olarak analizde yer alır.</p></li>
+</ul>
+<p><strong>8. X2:</strong></p>
+<ul>
+<li><p>prev_green1_rd’nin doğal logaritması.</p></li>
+<li><p>csdid analizinde kovaryat olarak kullanılır.</p></li>
+</ul>
+<p><strong>9. green1_rd:</strong></p>
+<ul>
+<li><p>Ana sonuç değişkeni, yeşil dönüşümle ilgili Ar-Ge harcamalarını temsil eder.</p></li>
+<li><p>Bağımlı değişkenin (Y) temelini oluşturur.</p></li>
+</ul>
+<p><strong>10. Y:</strong></p>
+<ul>
+<li><p>Bağımlı değişken, green1_rd’nin doğal logaritması.</p></li>
+<li><p>csdid fonksiyonunda yname = “Y” olarak kullanılır ve müdahale etkilerinin tahmin edildiği değişkendir.</p></li>
+</ul>
+<p><strong>11. sector:</strong></p>
+<ul>
+<li><p>Birimlerin ait olduğu sektörü temsil eden kategorik bir değişkendir. cluster sütunundaki sayısal değerlerden (1’den 8’e) türetilmiştir ve her bir küme, bir sektöre karşılık gelir (Technology, Energy, Manufacturing, Health, Agriculture, Finance, Retail, Transport). Birimlerin ait olduğu sektördür, cluster olarak adlandırılan sütundaki atamalardan türetilmiştir.</p></li>
+<li><p>Analizde doğrudan kullanılmaz, ancak sektör bazında müdahale etkilerini veya müdahale oranlarını görselleştirmek için faydalıdır. cluster sütunu, kümelenmiş standart hatalar için kullanılırken, sector bu kümeleri anlamlı sektör isimleriyle etiketler.</p></li>
+</ul>
+<p>R programında verilerin çağırılması ve görselleştirilmesine ilişkin kodlar bulunmaktadır.</p>
+<p>Öncelikle gerekli kütüphanelerin bulunmaması halinde öncelikle indirilmesi gerekir.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>) <span class="co"># tibble ve ggplot2 kütüphanelerini içerir</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"panelView"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"did"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>İndirilen paketler aşağıdaki kodlar çalıştırılarak çağırılır.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(panelView)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(did)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Paketler çağırıldıktan sonra veri setinin tanımlanması ve incelenmesi için aşağıdaki kodlar kullanılır. Aynı zamanda veri setinin örnek yapısının görülebilmesi amacıyla veri setinden bir kesitin görülebilmesi amacıyla ilk 50 satırının da gösterilmesi sağlanmıştır. Burada bağımlı ve bağımsız değişkenin doğal logaritması olan X1, X2 ve Y değişkenleri hariç tutulmuştur.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>green1 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"green1.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>green1 Veri Setinin İlk 50 Satırı</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">id</th>
+<th style="text-align: right;">period</th>
+<th style="text-align: right;">G</th>
+<th style="text-align: right;">treat</th>
+<th style="text-align: right;">emp</th>
+<th style="text-align: right;">prev_hamgreen_rd</th>
+<th style="text-align: right;">hamgreen_rd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">16253.14</td>
+<td style="text-align: right;">2358.06</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">195667.73</td>
+<td style="text-align: right;">11805.93</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">52558.98</td>
+<td style="text-align: right;">5168.57</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">17528.68</td>
+<td style="text-align: right;">3914.07</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">3283.13</td>
+<td style="text-align: right;">3237.88</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">175</td>
+<td style="text-align: right;">16537.05</td>
+<td style="text-align: right;">2425.80</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">59301.44</td>
+<td style="text-align: right;">4992.35</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">165</td>
+<td style="text-align: right;">31978.56</td>
+<td style="text-align: right;">4175.54</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">275</td>
+<td style="text-align: right;">28914.76</td>
+<td style="text-align: right;">4518.99</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">411</td>
+<td style="text-align: right;">62635.89</td>
+<td style="text-align: right;">6196.02</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">284</td>
+<td style="text-align: right;">18601.36</td>
+<td style="text-align: right;">2510.13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">217</td>
+<td style="text-align: right;">15587.09</td>
+<td style="text-align: right;">2888.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">17086.33</td>
+<td style="text-align: right;">3377.92</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">45913.43</td>
+<td style="text-align: right;">5363.26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">16825.52</td>
+<td style="text-align: right;">3885.99</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">211</td>
+<td style="text-align: right;">47112.85</td>
+<td style="text-align: right;">4145.97</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">141</td>
+<td style="text-align: right;">6449.88</td>
+<td style="text-align: right;">2532.61</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">6179.14</td>
+<td style="text-align: right;">2920.89</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">345</td>
+<td style="text-align: right;">25018.82</td>
+<td style="text-align: right;">4367.61</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">234</td>
+<td style="text-align: right;">47116.72</td>
+<td style="text-align: right;">5437.88</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">14652.22</td>
+<td style="text-align: right;">2359.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">273</td>
+<td style="text-align: right;">12364.42</td>
+<td style="text-align: right;">2800.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">1287.71</td>
+<td style="text-align: right;">2634.29</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">207</td>
+<td style="text-align: right;">32026.56</td>
+<td style="text-align: right;">4653.69</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">8929.76</td>
+<td style="text-align: right;">3484.58</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">209</td>
+<td style="text-align: right;">32944.35</td>
+<td style="text-align: right;">3293.66</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">91785.69</td>
+<td style="text-align: right;">6693.97</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">13414.36</td>
+<td style="text-align: right;">3286.55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">289</td>
+<td style="text-align: right;">44210.84</td>
+<td style="text-align: right;">5305.49</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">18910.15</td>
+<td style="text-align: right;">4077.33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">247</td>
+<td style="text-align: right;">31844.01</td>
+<td style="text-align: right;">3180.62</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">6934.06</td>
+<td style="text-align: right;">2388.40</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">33450.55</td>
+<td style="text-align: right;">4271.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">317</td>
+<td style="text-align: right;">81223.63</td>
+<td style="text-align: right;">7302.47</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">179</td>
+<td style="text-align: right;">132814.92</td>
+<td style="text-align: right;">9670.64</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">6718.49</td>
+<td style="text-align: right;">1880.32</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">37559.63</td>
+<td style="text-align: right;">3983.88</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">13252.96</td>
+<td style="text-align: right;">3247.90</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">229</td>
+<td style="text-align: right;">37150.06</td>
+<td style="text-align: right;">4880.77</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">141</td>
+<td style="text-align: right;">18426.33</td>
+<td style="text-align: right;">3977.13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">17188.00</td>
+<td style="text-align: right;">2479.14</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">43568.93</td>
+<td style="text-align: right;">4289.27</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">342</td>
+<td style="text-align: right;">46453.24</td>
+<td style="text-align: right;">4922.09</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">29116.99</td>
+<td style="text-align: right;">4538.09</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">145</td>
+<td style="text-align: right;">35033.13</td>
+<td style="text-align: right;">4795.62</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">32159.41</td>
+<td style="text-align: right;">3256.47</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">29096.52</td>
+<td style="text-align: right;">3565.76</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">24130.46</td>
+<td style="text-align: right;">3763.69</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">55028.70</td>
+<td style="text-align: right;">5857.43</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">44797.13</td>
+<td style="text-align: right;">5277.35</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Veri yapısının görselleştirilmesi amacıyla <em>panelview</em> fonksiyonu kullanılır. Verinin merdiven yapısında (staggered treatment) olup olmadığı da bu şekilde anlaşılabilir.</p>
+<p>Müdahale öncesi dönem olan 1. periyotta 62 birimin hali hazırda müdahale aldığı görülüyor. Bu kısımda daha önceden de müdahale alan birimlerin olup olmaması analizlerde bir değişikliğe sebep olmaz. Bu kısımda sadece kontrol grubu verilerinin olması da uygun olur. 2, 3, 4 ve 5. periyotlarda unit yazan kısımda bulunan kadar birimin müdahaleye dahil olduğu ve müdahale grubunun yılalr içinde kümülatif bir biçimde büyüdüğü görülmektedir. Örneğin 2. periyotta 42, 3. periyotta 105 kişi müdahaleye dahil olmuştur.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># müdahale yapısını görselleştir</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(panelView)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">panelview</span>(Y <span class="sc">~</span> treat, <span class="at">data =</span> green1, <span class="at">index =</span> <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"period"</span>),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">type =</span> <span class="st">"treat"</span>, <span class="at">xlab =</span> <span class="st">"Period"</span>, <span class="at">ylab =</span> <span class="st">"Unit"</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">by.timing =</span> <span class="cn">TRUE</span>, <span class="at">gridOff =</span> <span class="cn">TRUE</span>, <span class="at">legendOff =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>          <span class="at">main =</span> <span class="st">"Yeşil Dönüşüm Ar-Ge Teşvikleri Görseli"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>If the number of units is more than 500, we randomly select 500 units to present.
+        You can set "display.all = TRUE" to show all units.</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Uyarıda 500’den fazla unit varsa 500 rastgele birim seçilerek görselleştirme yapılacağı belirtilmiştir. Bu sebeple “display.all = TRUE” parametresi eklenerek görsel aşağıda yeniden oluşturulmuştur. Bu</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">panelview</span>(Y <span class="sc">~</span> treat, <span class="at">data =</span> green1, <span class="at">index =</span> <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"period"</span>),</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>          <span class="at">type =</span> <span class="st">"treat"</span>, <span class="at">xlab =</span> <span class="st">"Period"</span>, <span class="at">ylab =</span> <span class="st">"Unit"</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">by.timing =</span> <span class="cn">TRUE</span>, <span class="at">gridOff =</span> <span class="cn">TRUE</span>, <span class="at">legendOff =</span> <span class="cn">FALSE</span>, <span class="at">display.all =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>          <span class="at">main =</span> <span class="st">"Yeşil Dönüşüm Ar-Ge Teşvikleri Görseli"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Veri yapısının incelenemsinin ardından csdid yöntemi kullanılarak analizin gerçekleştirilmesi uygundur. Analiz için genel bilgiler;</p>
+<p>yname = “Y”: Bağımlı değişken, green1_rd’nin logaritması.</p>
+<p>tname = “period”: Zaman değişkeni (1’den 5’e kadar).</p>
+<p>idname = “id”: Birim tanımlayıcısı.</p>
+<p>gname = “G”: Kohort tanımlayıcısı (müdahalenin başladığı dönem).</p>
+<p>control_group = “nevertreated”: Kontrol grubu, hiç müdahale almayan birimler (G = 0).</p>
+<p>xformla = ~ X1 + X2: Kovaryatlar (emp ve prev_green1_rd’nin logaritmaları).</p>
+<p>clustervars = “cluster”: Kümelenmiş standart hatalar, cluster sütununa göre hesaplandı.</p>
+<p>Yöntem: Çift sağlam (Doubly Robust) tahminleme kullanıldı.</p>
+<p>Analiz sonucunda uyarı alınmıştır. Bu uyarı; 75 birimin, ilk dönemde (period = 1) zaten müdahale gördüğü için analizden çıkarıldığını bildirir. Bu, G = 1 kohortundan etkilenen bir durumdur ve analiz, yalnızca müdahale sonrası etkilere odaklanır.</p>
+<p>Analiz iki şekilde yapılabilmektedir. Birisi control_grup = “nevertreated” parametresi kullanılarak, yalnızca hiç destek almayan birimlerin kontrol grubunda kullanılmasını sağlar. Diğeri ise control_grup = “notyettreated”</p>
+<section id="nevertreated-yöntemi" class="level2">
+<h2 class="anchored" data-anchor-id="nevertreated-yöntemi">Nevertreated Yöntemi</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># DiD analizi</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>csdid_result <span class="ot">&lt;-</span> <span class="fu">att_gt</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">yname =</span> <span class="st">"Y"</span>, </span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">tname =</span> <span class="st">"period"</span>, </span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">idname =</span> <span class="st">"id"</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">gname =</span> <span class="st">"G"</span>, </span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">xformla =</span> <span class="sc">~</span> X1 <span class="sc">+</span> X2, </span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> green1,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">control_group =</span> <span class="st">"nevertreated"</span>, </span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">clustervar =</span> <span class="st">"cluster"</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(csdid_result)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+att_gt(yname = "Y", tname = "period", idname = "id", gname = "G", 
+    xformla = ~X1 + X2, data = green1, control_group = "nevertreated", 
+    clustervars = "cluster")
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. &lt;https://doi.org/10.1016/j.jeconom.2020.12.001&gt;, &lt;https://arxiv.org/abs/1803.09015&gt; 
+
+Group-Time Average Treatment Effects:
+ Group Time ATT(g,t) Std. Error [95% Simult.  Conf. Band]  
+     2    2   0.1734     0.0644        0.0216      0.3251 *
+     2    3   0.3257     0.0518        0.2035      0.4478 *
+     2    4   0.4146     0.0551        0.2847      0.5446 *
+     2    5   0.6942     0.0806        0.5041      0.8843 *
+     3    2  -0.0342     0.0688       -0.1963      0.1280  
+     3    3   0.1697     0.0445        0.0648      0.2746 *
+     3    4   0.2873     0.0801        0.0986      0.4761 *
+     3    5   0.5563     0.0811        0.3652      0.7473 *
+     4    2   0.0848     0.0521       -0.0381      0.2077  
+     4    3  -0.0134     0.0817       -0.2060      0.1792  
+     4    4   0.0545     0.0711       -0.1130      0.2220  
+     4    5   0.4203     0.0724        0.2496      0.5910 *
+     5    2   0.1245     0.0409        0.0280      0.2209 *
+     5    3  -0.0038     0.0563       -0.1364      0.1289  
+     5    4  -0.0425     0.0968       -0.2707      0.1857  
+     5    5   0.1567     0.0732       -0.0159      0.3293  
+---
+Signif. codes: `*' confidence band does not cover 0
+
+P-value for pre-test of parallel trends assumption:  0.46307
+Control Group:  Never Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust</code></pre>
+</div>
+</div>
+<p>Tablo, farklı kohortlar (Group) ve zaman dönemleri (Time) için ortalama müdahale etkilerini (ATT(g,t)) gösteriyor. Her satır, belirli bir kohortun (G) belirli bir dönemde (t) müdahale etkisini temsil eder. Ana sütunlar:</p>
+<p>Group: Müdahaleye başlama dönemi (kohort, G).</p>
+<p>Time: Etkinin ölçüldüğü dönem (period).</p>
+<p>ATT(g,t): Müdahalenin ortalama müdahale etkisi.</p>
+<p>Std. Error: Standart hata, tahminin belirsizliğini gösterir.</p>
+<p>[95% Simult. Conf. Band]: %95 güven aralığı, sıfırı kapsamıyorsa etki istatistiksel olarak anlamlıdır (* ile işaretlenmiş).</p>
+<p>G = 2 Kohortu (2. dönemde müdahaleye başlayan 53 birim):</p>
+<p>Time = 2: ATT(g,t) = 0.1734*, güven aralığı [0.0216, 0.3251]. Müdahale başladığında anlamlı ve pozitif bir etki (yaklaşık 0.17 birim).</p>
+<p>Time = 3: ATT(g,t) = 0.3257*, güven aralığı [0.2035, 0.4478]. Etki artıyor (yaklaşık 0.33 birim).</p>
+<p>Time = 4: ATT(g,t) = 0.4146*, güven aralığı [0.2847, 0.5446]. Daha güçlü bir artış (yaklaşık 0.41 birim).</p>
+<p>Time = 5: ATT(g,t) = 0.6942*, güven aralığı [0.5041, 0.8843]. En yüksek etki, yaklaşık 0.69 birim.</p>
+<p>Yorum: müdahale etkisi zamanla artıyor, bu da müdahalenin kümülatif bir pozitif etkisi olduğunu gösteriyor.</p>
+<p>G = 3 Kohortu (3. dönemde müdahaleye başlayan 124 birim):</p>
+<p>Time = 2: ATT(g,t) = -0.0342, güven aralığı [-0.1963, 0.1280]. Anlamlı değil, sıfıra yakın.</p>
+<p>Time = 3: ATT(g,t) = 0.1697*, güven aralığı [0.0648, 0.2746]. Müdahale başladığında anlamlı ve pozitif (yaklaşık 0.17 birim).</p>
+<p>Time = 4: ATT(g,t) = 0.2873*, güven aralığı [0.0986, 0.4761]. Etki artıyor (yaklaşık 0.29 birim).</p>
+<p>Time = 5: ATT(g,t) = 0.5563*, güven aralığı [0.3652, 0.7473]. Güçlü bir artış (yaklaşık 0.56 birim).</p>
+<p>Yorum: Müdahale öncesi etki yok, ancak müdahale sonrası dönemde zamanla artan bir pozitif etki görülüyor.</p>
+<p>G = 4 Kohortu (4. dönemde müdahaleye başlayan 69 birim):</p>
+<p>Time = 2: ATT(g,t) = 0.0848, güven aralığı [-0.0381, 0.2077]. Anlamlı değil.</p>
+<p>Time = 3: ATT(g,t) = -0.0134, güven aralığı [-0.2060, 0.1792]. Anlamlı değil.</p>
+<p>Time = 4: ATT(g,t) = 0.0545, güven aralığı [-0.1130, 0.2220]. Anlamlı değil.</p>
+<p>Time = 5: ATT(g,t) = 0.4203*, güven aralığı [0.2496, 0.5910]. Müdahale başladığında anlamlı ve pozitif (yaklaşık 0.42 birim).</p>
+<p>Yorum: Etki, müdahale sonrası (5. dönemde) belirgin hale geliyor.</p>
+<p>G = 5 Kohortu (5. dönemde müdahaleye başlayan 75 birim):</p>
+<p>Time = 2: ATT(g,t) = 0.1245*, güven aralığı [0.0280, 0.2209]. Müdahale öncesi anlamlı bir etki (belki bir beklenti etkisi).</p>
+<p>Time = 3: ATT(g,t) = -0.0038, güven aralığı [-0.1364, 0.1289]. Anlamlı değil.</p>
+<p>Time = 4: ATT(g,t) = -0.0425, güven aralığı [-0.2707, 0.1857]. Anlamlı değil.</p>
+<p>Time = 5: ATT(g,t) = 0.1567, güven aralığı [-0.0159, 0.3293]. Sınırda anlamlı değil.</p>
+<p>Yorum: 2. dönemde beklenmedik bir pozitif etki var, ancak müdahale sonrası (5. dönemde) etkisi sınırlı.</p>
+<p>Müdahale etkileri, kohortların müdahale sonrası dönemlerinde (özellikle Time &gt;= G) artıyor. Örneğin, G = 2 ve G = 3 için 5. dönemde sırasıyla 0.6942 ve 0.5563 gibi yüksek değerler görülüyor. Negatif veya sıfıra yakın etkiler (örneğin, G = 4, Time = 3 veya G = 5, Time = 4) müdahale öncesi veya erken dönemde sınırlı. Anlamlı etkiler (* ile işaretlenmiş), güven aralığının sıfırı kapsamadığı durumlarda görülüyor.</p>
+<p><strong>P-değeri: 0.46307</strong></p>
+<p>Yorum: P-değeri 0.05’ten büyük olduğu için paralel eğilimler varsayımı kabul edilir. Bu, müdahale olmasaydı müdahale ve kontrol gruplarının sonuçlarının (Y) zaman içinde benzer bir trend izleyeceğini gösteriyor.</p>
+<p>Buradaki paralel trendler varsayımı bir hipotez testine dayanır.</p>
+<ul>
+<li><p>Sıfır Hipotezi (H₀): Paralel trendler varsayımı geçerlidir, yani gruplar arasında müdahale öncesi dönemde anlamlı bir trend farkı yoktur.</p></li>
+<li><p>Alternatif Hipotez (H₁): Paralel trendler varsayımı ihlal edilmiştir, yani gruplar arasında müdahale öncesi dönemde anlamlı bir trend farkı vardır.</p></li>
+</ul>
+<p>P-değeri, sıfır hipotezinin doğru olma olasılığını gösterir. Bu değer, istatistiksel anlamlılık düzeyine (genellikle 0.05) göre yorumlanır:</p>
+<ul>
+<li><p>P-değeri ≥ 0.05: Sıfır hipotezi reddedilemez, yani paralel trendler varsayımı sağlanıyor kabul edilir.</p></li>
+<li><p>P-değeri &lt; 0.05: Sıfır hipotezi reddedilir, yani paralel trendler varsayımı ihlal ediliyor demektir.</p></li>
+</ul>
+<p>Bu, analizin temel koşulu karşıladığını ve güvenilir sonuçlar üretebileceğini doğruluyor. p değeri düşük olsaydı eğer, DiD’in müdahale etkisini (ATT(g,t)) doğru ölçmesini zorlaştırır, çünkü birimlerin arasında meydana gelen farkların müdahale etkisiyle değil, başka faktörlerle açıklanabileceğini gösterir.</p>
+<p>Analiz Detayları</p>
+<p>Kontrol Grubu: “Never Treated” (G = 0), hiç müdahale almayan 204 birim. Anticipation Periods: 0, yani birimler müdahaleyi beklemiyor (önceden bilinçli bir tepki yok). Kümelenmiş Standart Hatalar: cluster sütununa göre hesaplandı, bu da birim grupları arasındaki bağımlılıkları hesaba katar. Değişikliklerin Etkisi: Müdahale öncesi trendleri eşitleme, paralel eğilimler varsayımını geçerli kılmış. Bu, hamgreen veri setindeki ayarların başarılı olduğunu gösteriyor.</p>
+<p>Genel Değerlendirme</p>
+<p>Müdahalenin Etkisi: Müdahale, kohortların müdahale sonrası dönemlerinde (özellikle 4. ve 5. dönemlerde) pozitif ve anlamlı bir etki yaratıyor. Örneğin, G = 2 için 5. dönemde ATT 0.6942, bu da yaklaşık %69’luk bir artış olduğunu gösteriyor (logaritmik ölçekte). Bu, yeşil dönüşüm teşviklerinin zamanla güçlü bir etkisi olduğunu destekliyor.</p>
+<p>Heterojenlik: Farklı kohortlar arasında etkiler değişiyor. G = 2 ve G = 3 yüksek etkiler gösterirken, G = 5’te etki daha sınırlı. Bu, müdahalenin zamanlamasına veya birim özelliklerine bağlı olabileceğini düşündürüyor.</p>
+<p>Burada bir de sonuçların görselleştirilmesi uygun olur:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggdid</span>(csdid_result)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggdid</span>(csdid_result) <span class="sc">+</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">5</span>),</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">14</span>),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(p)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>y ekseninde (dikey eksen) bulunan 0.2, 0.75 gibi değerler çıktı değişkeninin tahmini değerleridir.</p>
+<p><strong>1. Gruplar</strong> Group 2, Group 3, Group 4, Group 5 gibi her satır farklı bir “müdahale grubu”nu temsil ediyor.</p>
+<p>Gruplar, müdahalenin gerçekleştiği farklı yıllara göre ayrılmış olabilir (örneğin Group 2 → 2. yılda müdahale alanlar).</p>
+<p><strong>2. X ekseni</strong> Zamanı gösteriyor (2, 3, 4, 5 gibi yıl kodları).</p>
+<p>Her grup için bu zaman çizgisi kendi müdahale zamanına göre hizalanmış olabilir (ör. 0 noktası müdahale yılı, negatifler öncesi, pozitifler sonrası).</p>
+<p><strong>3. Y ekseni</strong> Çıktı değişkeninin (sonuç değişkeninin) tahmini ortalama değeri.</p>
+<p>Dikey çizgiler ± standart hata aralıklarını gösteriyor, yani istatistiksel belirsizliği.</p>
+<p><strong>4. Renkler</strong> Kırmızı (Pre): Müdahale öncesi ortalama değer.</p>
+<p>Mavi (Post): Müdahale sonrası ortalama değer.</p>
+<p><strong>5. Yorumlama Mantığı</strong> Eğer Post değerleri (mavi) Pre değerlerinden belirgin şekilde yüksekse/düşükse ve hata çubukları çok az örtüşüyorsa → müdahalenin etkisi anlamlı olabilir.</p>
+<p>Bazı gruplarda (ör. Group 2, Group 3) müdahale sonrası değerlerde artış var.</p>
+<p>Bazı gruplarda (ör. Group 5) çok küçük değişim gözlenmiş ve hata payı geniş — bu, etkinin istatistiksel olarak anlamlı olmayabileceğini gösterir.</p>
+<p>Zaman içindeki eğilim, sadece müdahale sonrası değil, öncesinde de paralel gidiyorsa → DiD yaklaşımı için paralel trend varsayımı sağlanmış olabilir.</p>
+<section id="nevertreated-yönteminde-dinamik-etkiler-analizi" class="level3">
+<h3 class="anchored" data-anchor-id="nevertreated-yönteminde-dinamik-etkiler-analizi">Nevertreated Yönteminde Dinamik Etkiler Analizi</h3>
+<p>csdid_result şeklinde tanımlanan sonuçlara type = “dynamic” parametresinin eklenmesiyle hesaplanır. Dynamic etkiler, müdahalenin zaman içerisinde nasıl evrildiğini ölçer.</p>
+<ul>
+<li><p><strong>Göreli Zaman Bazlı Müdahale Etkisi:</strong> müdahale başlangıcından (yani event_time = 0) önceki ve sonraki dönemlerdeki ortalama müdahale etkielrini analiz eder. Bu hesaplamalar, müdahalenin kısa vadeli mi uzun vadeli mi yoksa zamanla artan-azalan bir etkisi mi olduğunu gösterir. Örneğin G = 2 kohortu için event_time = 0’da ATT = 0.17 iken event_time = 3’te 0.69 ise müdahalenin zamanla güçlendiğini gösterir.</p></li>
+<li><p><strong>Dinamik Değişim:</strong> Müdahalenin etkisinin müdahale sonrası dönemlerde nasıl değiştiğini gösterir. Sıçrama, azalma, artma, istikrar gibi bilgileri ortaya koyar, örneğin event_time = 1’de etki düşükken event_time = 2’de yükseliyorsa müdahalenin gecikmeli etkisi olabilir.</p></li>
+<li><p><strong>Paralel Trendlerin Doğrulanması:</strong> Müdahale öncesi (event_time &lt; 0) dinamik etkiler sıfır etrafında olmalı iken anlamlı olmamalıdır.</p></li>
+<li><p><strong>Heterojen Zamanlama:</strong> Farklı kohortlar için (örneğin G = 2 vs G = 3) dinamik etkilerin karşılaştırılması, müdahalenin zamanlamaya bağlı olarak nasıl değiştiğini gösterir.</p></li>
+</ul>
+<p>Aşağıda bir örneği bulunmaktadır.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dynamic etkileri hesapla</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>agg_dynamic <span class="ot">&lt;-</span> <span class="fu">aggte</span>(csdid_result, <span class="at">type =</span> <span class="st">"dynamic"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Sonuçları özetle</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(agg_dynamic)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+aggte(MP = csdid_result, type = "dynamic")
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. &lt;https://doi.org/10.1016/j.jeconom.2020.12.001&gt;, &lt;https://arxiv.org/abs/1803.09015&gt; 
+
+
+Overall summary of ATT's based on event-study/dynamic aggregation:  
+    ATT    Std. Error     [ 95%  Conf. Int.]  
+ 0.4209        0.0332     0.3558       0.486 *
+
+
+Dynamic Effects:
+ Event time Estimate Std. Error [95% Simult.  Conf. Band]  
+         -3   0.1245     0.0417        0.0362      0.2127 *
+         -2   0.0387     0.0256       -0.0155      0.0928  
+         -1  -0.0311     0.0464       -0.1293      0.0670  
+          0   0.1425     0.0332        0.0724      0.2126 *
+          1   0.3329     0.0377        0.2532      0.4126 *
+          2   0.5138     0.0595        0.3879      0.6398 *
+          3   0.6942     0.0787        0.5279      0.8606 *
+---
+Signif. codes: `*' confidence band does not cover 0
+
+Control Group:  Never Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust</code></pre>
+</div>
+</div>
+<p>Çıktılarda bulunan Event Time müdahale başlangıcına göre göreli zaman dilimlerini temsil eder. Negatif değerler müdahale öncesi, 0 müdahale başlangıcı, pozitif değerler müdahale sonrası dönemleri temsil eder. Estimate ortalam müdahale etkisini (ATT) logaritmik ölçekte ortaya koyar. (Veri setinde sonuç değişkeninin logaritması alınmıştır.)</p>
+<p><strong>Event Time = -3</strong> ATT = 0.1245*, [0.0362, 0.2127]</p>
+<p>Müdahale öncesi 3. döneem. 0.1245 hesaplanan ATT değeri anlamlı ve pozitif etki göstermektedir. Bu paralel trendler varsayımı ile çaltışma anlamına gelebilir ancak kovaryatların rastgele varyasyonunun bir sonucu da olabilir. Çünkü genel p-değeri 0.46307 bulunmuştur.</p>
+<p><strong>Event Time = -2</strong> ATT = 0.0387, [-0.0155, 0.0928]</p>
+<p>Müdahale öncesi 2. dönemdir, sonuçlar anlamlı değil (sıfır etrafında), parlel trend varsayımını destekler.</p>
+<p><strong>Event Time = -1</strong> ATT = -0.0311, [-0.1293, 0.0670]</p>
+<p>Müdahale öncesi 1. dönem, anlamlı değil, sıfır etrafında, paralel trendler varsayımıyla uyumlu.</p>
+<p><strong>Event Time = 0</strong> ATT = 0.1425*, [0.0724, 0.2126]</p>
+<p>Müdahale başlangıcı, anlamlı ve pozitif etki, yaklaşık 0.14 birim, müdahalenin hemen etkili olmaya başladığını gösterir.</p>
+<p><strong>Event Time = 1</strong> ATT = 0.3329*, [0.2532, 0.4126]</p>
+<p>Müdahale sonrası 1. dönem, anlamlı ve pozitif etki artışı görülüyor. Yaklaşık 0.33 birim.</p>
+<p><strong>Event Time = 2</strong> 0.5138*, [0.3879, 0.6398]</p>
+<p>Müdahale sonrası 2. dönem, en yüksek etki burada görülüyor (yaklaşık 0.51 birim), zamanla artış devam ediyor.</p>
+<p><strong>Event Time = 3</strong> ATT = 0.6942*, [0.5279, 0.8606]</p>
+<p>Müdahale sonrası 3. dönem, en yüksek etki (yaklaşık 0.69 birim), kümülatif etkiye işaret ediyor.</p>
+<p>Aşağıda sonuçların görselleştirilmesine yönelik uygulama bulunmaktadır.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dinamik etkileri görselleştir</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggdid</span>(agg_dynamic)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Grafik bir etki dinamiği grafiğidir (eevent study plot). Dikey çizgiler güven aralıklarını ifade ederken yatayda bulunan kesikli çizgi, hiç etkinin bulunmadığını ifade eden referans çizgidir.</p>
+<p>Müdahale sonrasında tahmine dilen etkiler pozitif ve zaman içinde artan bir eğilim gösteriyor. Bu durum müdahale etkisinin gecikmeli ve kademeli olarak ortaya çıktığını düşündürmektedir. Ancak zaman ilerledikçe, standart hatalar büyümüştür ve tahminlerin keskinliği biraz azalmıştır.</p>
+</section>
+<section id="nevertreated-yönteminde-grup-etkileri-analizi" class="level3">
+<h3 class="anchored" data-anchor-id="nevertreated-yönteminde-grup-etkileri-analizi">Nevertreated Yönteminde Grup Etkileri Analizi</h3>
+<p>csdid_result şeklinde tanımlanan sonuçlara type = “group” parametresinin eklenmesiyle hesaplanır. Grup etkileri, her kohort (G = 2, 3, 4, 5) için ortalama müdahale etkisini hesaplar ve görselleştirir. Kohortlar arasındaki heterojenliği inlemek için kullanılır.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Group etkilerinin hesaplanması</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>agg_group <span class="ot">&lt;-</span> <span class="fu">aggte</span>(csdid_result, <span class="at">type =</span> <span class="st">"group"</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Sonuçları özetle</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(agg_group)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+aggte(MP = csdid_result, type = "group")
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. &lt;https://doi.org/10.1016/j.jeconom.2020.12.001&gt;, &lt;https://arxiv.org/abs/1803.09015&gt; 
+
+
+Overall summary of ATT's based on group/cohort aggregation:  
+    ATT    Std. Error     [ 95%  Conf. Int.]  
+ 0.2845        0.0289     0.2278      0.3412 *
+
+
+Group Effects:
+ Group Estimate Std. Error [95% Simult.  Conf. Band]  
+     2   0.4020     0.0364        0.3295      0.4744 *
+     3   0.3377     0.0369        0.2642      0.4113 *
+     4   0.2374     0.0599        0.1180      0.3568 *
+     5   0.1567     0.0679        0.0215      0.2919 *
+---
+Signif. codes: `*' confidence band does not cover 0
+
+Control Group:  Never Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust</code></pre>
+</div>
+</div>
+<p>type = “group” parametresi her kohort için genel ortalama müdahale etkisini (ATT) hesaplar. (Örneğin G = 2 için tüm zamanlardaki etkilerin ortalaması) Bu yöntemin kullanılması aşağıdaki işlevleri yerine getirir.</p>
+<ul>
+<li><p><strong>Heterojenliği İnceleme:</strong> Farkl kohortlar arasındaki müdahale etkisini karşılaştırır. Örneğin, erken kohort (G = 2) ile geç kohort (G = 5) arasındaki farkı gösterir. Bu müdahalenin zamanla nasıl değiştiğini anlamaya yardımcı olur.</p></li>
+<li><p><strong>Genel Özetleme:</strong> Detaylı grup - zaman ATT(g,t) değerlerini (örneğin, G = 2, Time = 4 için 0.4146) kohort bazında tek bir değere indirger.</p></li>
+</ul>
+<p>Örneğin, G = 2 için yüksek ATT çıkarsa, erken teşvik alan firmalar daha fazla fayda görmüş anlamına gelir.</p>
+<p>Sonuçlarda görülen “Group” sütunu brimlerin müdahaleye girdiği yılı (örneğin ikinci yılda müdahaleye alan grup) temsil eder. “Estimate” o gruptaki ortalama müdahale etkisidir.</p>
+<p>Grup bazlı analizde, müdahaleye en erken giren birimlerde ortalama etki 0.40 ile en yüksek seviyededir. Bu etki, müdahaleye giriş yılı daha geç olan gruplarda azalmaktadır. Tüm gruplardaki tahminler %95 güven düzeyinde istatistiksel olarak anlamlıdır. Standart hatalar, özellikle geç müdahaleye giren gruplarda daha büyüktür, bu da tahminlerin belirsizliğinin arttığını göstermektedir.</p>
+<p>Aşağıda bu etkilerin görselleştirilmiş hali verilmiştir.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Group etkileri görselleştir</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggdid</span>(agg_group)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Yatay eksen ATT’yi yani her grup için ortalam müdahale etkisini, dikey eksen müdahaleye giriş yılı grubunu (2, 3, 4, 5) ifade eder. Noktalar tahmmini etkiyi, temsil ederken noktaların sağı ve solund aoluşan çizgiler güven aralığını temsil eder.</p>
+<p>Grup bazlı ortalama müdahale etkileri, müdahaleye erken giren birimlerde daha yüksek olup, müdahaleye giriş yılı ilerledikçe azalmaktadır. Group 2’deki etki 0.40 ile en yüksek seviyedeyken, Group 5’te 0.16 seviyesine düşmüştür. Güven aralıkları müdahaleye geç giren gruplarda genişleyerek tahminlerin kesinliğinin azaldığını göstermektedir.</p>
+</section>
+</section>
+<section id="notyettreated-yöntemi" class="level2">
+<h2 class="anchored" data-anchor-id="notyettreated-yöntemi">Notyettreated Yöntemi</h2>
+<p>“nevertreated” parametresi yerine “notyettreated” parametresinin kullanılması durumunda henüz müdahale elmamış birimler kontrol grubunda kullanılır. Analiz, “notyettreated” parametresi eklenerek tekrarlandığında, kontrol grubu tanımı gelecekte müdahale alacak fakat henüz almamış birimleri de kapsayacak şekilde genişletilmiştir. Bu yöntem, müdahale ve kontrol gruplarının daha karşılaştırılabilir olmasını sağlayarak tahminlerin hassasiyetini artırabilir.</p>
+<p>Müdahale almamış, ama ileride alacak olan birimler, yapısal olarak müdahale grubuna daha benzer olabilir, bu durumda karşılaştırma daha adil olur. Özellikle pre-trend (müdahale öncesi dönem) tahminleri sıfıra daha yakın çıkar. Sürekli kontrol olan gruplara göre, seçilim yanlılığı daha az olabilir.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>csdid_result_nyt <span class="ot">&lt;-</span> <span class="fu">att_gt</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">yname =</span> <span class="st">"Y"</span>, </span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">tname =</span> <span class="st">"period"</span>, </span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">idname =</span> <span class="st">"id"</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">gname =</span> <span class="st">"G"</span>, </span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">xformla =</span> <span class="sc">~</span> X1 <span class="sc">+</span> X2, </span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> green1,</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">control_group =</span> <span class="st">"notyettreated"</span>, </span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">clustervar =</span> <span class="st">"cluster"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in pre_process_did(yname = yname, tname = tname, idname = idname, :
+Dropped 75 units that were already treated in the first period.</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(csdid_result_nyt)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+att_gt(yname = "Y", tname = "period", idname = "id", gname = "G", 
+    xformla = ~X1 + X2, data = green1, control_group = "notyettreated", 
+    clustervars = "cluster")
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. &lt;https://doi.org/10.1016/j.jeconom.2020.12.001&gt;, &lt;https://arxiv.org/abs/1803.09015&gt; 
+
+Group-Time Average Treatment Effects:
+ Group Time ATT(g,t) Std. Error [95% Simult.  Conf. Band]  
+     2    2   0.1610     0.0493        0.0403      0.2818 *
+     2    3   0.3146     0.0579        0.1730      0.4562 *
+     2    4   0.4152     0.0503        0.2921      0.5382 *
+     2    5   0.6942     0.0726        0.5165      0.8720 *
+     3    2  -0.0652     0.0644       -0.2229      0.0925  
+     3    3   0.1707     0.0413        0.0698      0.2717 *
+     3    4   0.2967     0.0661        0.1349      0.4585 *
+     3    5   0.5563     0.0703        0.3842      0.7283 *
+     4    2   0.0644     0.0640       -0.0923      0.2210  
+     4    3  -0.0097     0.0788       -0.2027      0.1833  
+     4    4   0.0655     0.0707       -0.1077      0.2386  
+     4    5   0.4203     0.0688        0.2520      0.5886 *
+     5    2   0.1196     0.0298        0.0466      0.1925 *
+     5    3   0.0067     0.0578       -0.1349      0.1482  
+     5    4  -0.0425     0.0926       -0.2692      0.1843  
+     5    5   0.1567     0.0670       -0.0072      0.3206  
+---
+Signif. codes: `*' confidence band does not cover 0
+
+P-value for pre-test of parallel trends assumption:  0.46549
+Control Group:  Not Yet Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust</code></pre>
+</div>
+</div>
+<p>“notyettreated” yönteminin kullanımı, kontrol grubunu “hiçbir zaman müdahale almayanlar”dan “enüz müdahale almamış olanlara”a genişletir.</p>
+<ul>
+<li><p><strong>Kontrol Grubu Tanımı:</strong> “notyettreated”, şu an müdahale almamış tüm birimleri (hem G = 0, hem de period &lt; G) kontrol grubu olarak kullanır. Örneğin G = 3 kohortunda bulunan birimler, 2. ve 3. dönemlerde müdahale almadıkları için kontrol grubuna dahil edilir, ancak 4. ve 5. dönemde müdahale aldıklarında çıkarlar kontrol grubundan.</p></li>
+<li><p><strong>Müdahale Etkisi Tahmini:</strong> Bu yöntem grup - zaman ortalama müdahale etkilerini (ATT(g,t)) hesaplamaya devam eder, ancak kontrol grubu dinamik olarak değişir. Bu müdahale ve kontrol gruplarının zaman içinde karşılaştırılabilirliğini artırabilir.</p></li>
+<li><p><strong>Paralel Trendler:</strong> Müdahale öncesi dönemlerde, kontrol grubu daha geniş bir örneklem sunduğundan, paralel trendler varsayımının testinde farklı bir perspektif sağlar.</p></li>
+</ul>
+<p><em>p-değeri:</em> 0.46549 bulunmuştur. 0.05’ten büyük olduğu için sıfır hipotezi reddedilemez, yani paralel trendler varsayımı geçerlidir. Bu, müdahale olmasaydı müdahale ve kontrol gruplarının sonuçlarının (Y) zaman içinde benzer bir trend izleyeceğini gösteriyor.</p>
+<p>Önceki “nevertreated” analizinde p-değeri 0.46307 idi. “notyettreated” ile çok küçük bir artış (0.00242) var, bu da iki yöntemin paralel trendler varsayımını benzer şekilde desteklediğini gösteriyor. Bu, kontrol grubunun genişlemesinin (henüz müdahale almamış birimlerin eklenmesi) trendlerin tutarlılığını koruduğunu doğruluyor.</p>
+<p>Sonuç tablosu, farklı kohortlar (Group) ve zaman dönemleri (Time) için ortalama müdahale etkilerini (ATT(g,t)) içeriyor. Her satır, belirli bir kohortun belirli bir dönemde müdahale etkisini temsil eder. G = 2 Kohortu (2. dönemde müdahaleye başlayan 53 birim):</p>
+<p>Time = 2: ATT(g,t) = 0.1610*, [0.0439, 0.2782]</p>
+<p>Müdahale başladığında anlamlı ve pozitif bir etki (yaklaşık 0.16 birim).</p>
+<p>Time = 3: ATT(g,t) = 0.3146*, [0.1730, 0.4562]</p>
+<p>Etki artıyor (yaklaşık 0.31 birim).</p>
+<p>Time = 4: ATT(g,t) = 0.4152*, [0.3013, 0.5290]</p>
+<p>Daha güçlü bir artış (yaklaşık 0.42 birim).</p>
+<p>Time = 5: ATT(g,t) = 0.6942*, [0.5189, 0.8696]</p>
+<p>En yüksek etki (yaklaşık 0.69 birim).</p>
+<p>Yorum: Müdahale etkisi zamanla artıyor, kümülatif bir pozitif etki var. “nevertreated” ile (0.1734, 0.3257, 0.4146, 0.6942) karşılaştırıldığında, erken dönem etkileri (Time = 2, 3) biraz daha düşük, bu kontrol grubunun genişlemesiyle dengelenmiş olabilir.</p>
+<p>G = 3 Kohortu (3. dönemde müdahaleye başlayan 124 birim):</p>
+<p>Time = 2: ATT(g,t) = -0.0652, [-0.2042, 0.0737]</p>
+<p>Anlamlı değil, sıfıra yakın.</p>
+<p>Time = 3: ATT(g,t) = 0.1707*, [0.0724, 0.2691]</p>
+<p>Müdahale başladığında anlamlı ve pozitif (yaklaşık 0.17 birim).</p>
+<p>Time = 4: ATT(g,t) = 0.2967*, [0.1345, 0.4589]</p>
+<p>Etki artıyor (yaklaşık 0.30 birim).</p>
+<p>Time = 5: ATT(g,t) = 0.5563*, [0.3820, 0.7305]</p>
+<p>Güçlü bir artış (yaklaşık 0.56 birim).</p>
+<p>Yorum: Müdahale öncesi etki yok, müdahale sonrası dönemde artan pozitif etki var. “nevertreated” ile (0.1697, 0.2873, 0.5563) karşılaştırıldığında, Time = 4’te küçük bir azalma (0.2967), bu da kontrol grubunun etkisini yansıtabilir.</p>
+<p>G = 4 Kohortu (4. dönemde müdahaleye başlayan 69 birim):</p>
+<p>Time = 2: ATT(g,t) = 0.0644, [-0.0824, 0.2112]</p>
+<p>Anlamlı değil.</p>
+<p>Time = 3: ATT(g,t) = -0.0097, [-0.1945, 0.1750]</p>
+<p>Anlamlı değil.</p>
+<p>Time = 4: ATT(g,t) = 0.0655, [-0.1069, 0.2379]</p>
+<p>Anlamlı değil.</p>
+<p>Time = 5: ATT(g,t) = 0.4203*, [0.2609, 0.5798]</p>
+<p>Müdahale başladığında anlamlı ve pozitif (yaklaşık 0.42 birim).</p>
+<p>Yorum: Etki, müdahale sonrası (5. dönemde) belirgin hale geliyor. “nevertreated” ile (0.0848, -0.0134, 0.0545, 0.4203) karşılaştırıldığında, erken dönem etkileri daha dengeli, bu kontrol grubunun genişlemesiyle uyumlu.</p>
+<p>G = 5 Kohortu (5. dönemde müdahaleye başlayan 75 birim):</p>
+<p>Time = 2: ATT(g,t) = 0.1196*, [0.0514, 0.1877]</p>
+<p>Müdahale öncesi anlamlı bir etki (yaklaşık 0.12 birim, beklenti etkisi olabilir).</p>
+<p>Time = 3: ATT(g,t) = 0.0067, [-0.1309, 0.1443]</p>
+<p>Anlamlı değil.</p>
+<p>Time = 4: ATT(g,t) = -0.0425, [-0.2478, 0.1629]</p>
+<p>Anlamlı değil.</p>
+<p>Time = 5: ATT(g,t) = 0.1567, [-0.0097, 0.3231]</p>
+<p>Sınırda anlamlı değil.</p>
+<p>Yorum: 2. dönemde pozitif etki var, ancak müdahale sonrası (5. dönemde) etkisi sınırlı. “nevertreated” ile (0.1245*, -0.0038, -0.0425, 0.1567) karşılaştırıldığında, Time = 2’deki etki biraz daha düşük ve Time = 5’te güven aralığı sıfıra daha yakın.</p>
+<p>Genel Gözlem:</p>
+<p><strong>Müdahale Etkisi:</strong> Müdahale sonrası dönemlerde (özellikle Time &gt;= G) etkiler artıyor. G = 2 ve G = 3 için 5. dönemde sırasıyla 0.6942 ve 0.5563 gibi yüksek değerler görülüyor.</p>
+<p><strong>Negatif/Sıfıra Yakın Etkiler:</strong> Müdahale öncesi veya erken dönemde sınırlı (örneğin, G = 4, Time = 3).</p>
+<p><strong>Anlamlılık:</strong> * ile işaretli etkiler, güven aralığının sıfırı kapsamadığı durumlarda görülüyor.</p>
+<p><strong>Karşılaştırma:</strong> “nevertreated” ile karşılaştırıldığında, erken dönem etkileri (Time &lt; G) biraz daha dengeli, bu da “notyettreated” kontrol grubunun müdahale alacak birimlerin erken dönem verilerini içermesiyle açıklanabilir.</p>
+<p>Aşağıda sonuçların görsellştirilmesi bulunmaktadır.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggdid</span>(csdid_result_nyt)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggdid</span>(csdid_result_nyt) <span class="sc">+</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">5</span>),</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">14</span>),</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(p1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="notyettreated-yönteminde-dinamik-etkiler-analizi" class="level3">
+<h3 class="anchored" data-anchor-id="notyettreated-yönteminde-dinamik-etkiler-analizi">Notyettreated Yönteminde Dinamik Etkiler Analizi</h3>
+<p>Kontrol grubunun “notyettreated” seçildiği durumda dinamik müdahale etkileri hesaplanmıştır. Bu analiz müdahalenin zamanla nasıl evrildiğini göstermektedir.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dynamic etkileri hesapla (notyettreated sonuçları üzerinden)</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>agg_dynamic_nyt <span class="ot">&lt;-</span> <span class="fu">aggte</span>(csdid_result_nyt, <span class="at">type =</span> <span class="st">"dynamic"</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Sonuçları özetle</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(agg_dynamic_nyt)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+aggte(MP = csdid_result_nyt, type = "dynamic")
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. &lt;https://doi.org/10.1016/j.jeconom.2020.12.001&gt;, &lt;https://arxiv.org/abs/1803.09015&gt; 
+
+
+Overall summary of ATT's based on event-study/dynamic aggregation:  
+    ATT    Std. Error     [ 95%  Conf. Int.]  
+ 0.4217        0.0381     0.3469      0.4964 *
+
+
+Dynamic Effects:
+ Event time Estimate Std. Error [95% Simult.  Conf. Band]  
+         -3   0.1196     0.0316        0.0520      0.1871 *
+         -2   0.0343     0.0245       -0.0181      0.0867  
+         -1  -0.0446     0.0414       -0.1329      0.0438  
+          0   0.1432     0.0366        0.0650      0.2215 *
+          1   0.3352     0.0385        0.2530      0.4175 *
+          2   0.5140     0.0596        0.3867      0.6413 *
+          3   0.6942     0.0733        0.5376      0.8509 *
+---
+Signif. codes: `*' confidence band does not cover 0
+
+Control Group:  Not Yet Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust</code></pre>
+</div>
+</div>
+<p>Toplam Ortalama Müdahale Etkisi: 0.4217*, [0.3546, 0.4888], tüm dinamik etkilerin ağırlıklı ortalaması.</p>
+<p><strong>Event Time = -3:</strong> ATT = 0.1196*, [0.0540, 0.1851]</p>
+<p>Müdahale öncesi 3. dönem.</p>
+<p>Anlamlı ve pozitif bir etki (yaklaşık 0.12 birim). Paralel trendler varsayımıyla (p = 0.46549) çelişebilir gibi görünüyor, ancak bu, “notyettreated” kontrol grubunun genişlemesiyle erken dönem varyasyonlarından kaynaklanabilir. Kovaryatlar (X1, X2) bu etkiyi açıklayabilir.</p>
+<p><strong>Event Time = -2:</strong> ATT = 0.0343, [-0.0172, 0.0858]</p>
+<p>Müdahale öncesi 2. dönem.</p>
+<p>Anlamlı değil, sıfır etrafında. Paralel trendler varsayımını destekler.</p>
+<p><strong>Event Time = -1:</strong> ATT = -0.0446, [-0.1394, 0.0503]</p>
+<p>Müdahale öncesi 1. dönem.</p>
+<p>Anlamlı değil, sıfır etrafında. Paralel trendler varsayımıyla uyumlu.</p>
+<p><strong>Event Time = 0:</strong> ATT = 0.1432*, [0.0804, 0.2061]</p>
+<p>Müdahale başlangıcı.</p>
+<p>Anlamlı ve pozitif bir etki (yaklaşık 0.14 birim). Müdahalenin hemen etkili olmaya başladığını gösterir.</p>
+<p><strong>Event Time = 1:</strong> ATT = 0.3352*, [0.2522, 0.4183]</p>
+<p>Müdahale sonrası 1. dönem.</p>
+<p>Anlamlı ve pozitif, etki artıyor (yaklaşık 0.34 birim).</p>
+<p><strong>Event Time = 2:</strong> ATT = 0.5140*, [0.3885, 0.6396]</p>
+<p>Müdahale sonrası 2. dönem.</p>
+<p>Daha güçlü bir etki (yaklaşık 0.51 birim).</p>
+<p><strong>Event Time = 3:</strong> ATT = 0.6942*, [0.5231, 0.8654]</p>
+<p>Müdahale sonrası 3. dönem.</p>
+<p>En yüksek etki (yaklaşık 0.69 birim), kümülatif bir etkiyi işaret ediyor.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dinamik etkileri görselleştir</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggdid</span>(agg_dynamic_nyt)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Etkinin zamanla artması (0.1432’den 0.6942’ye), müdahalenin uzun vadede daha etkili olduğunu gösteriyor. Yeşil dönüşüm yardımları, 3. yılda maksimum fayda sağlıyor gibi, bu da kümülatif bir etki oluştuğunu gösteriyor. Desteklerin en az 3 yıl uygulanması, etkilerin maksimuma ulaşması için gerekli olabilir.</p>
+</section>
+<section id="notyettreated-yönteminde-grup-etkileri-analizi" class="level3">
+<h3 class="anchored" data-anchor-id="notyettreated-yönteminde-grup-etkileri-analizi">Notyettreated Yönteminde Grup Etkileri Analizi</h3>
+<p>Kontrol grubunun “notyettreated” seçildiği durumda grup etkileri hesaplanmıştır. Bu analiz müdahalenin gruplara göre nasıl deiştiğini göstermektedir.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Group etkileri hesapla (notyettreated sonuçları üzerinden)</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>agg_group_nyt <span class="ot">&lt;-</span> <span class="fu">aggte</span>(csdid_result_nyt, <span class="at">type =</span> <span class="st">"group"</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Sonuçları özetle</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(agg_group_nyt)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+aggte(MP = csdid_result_nyt, type = "group")
+
+Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. &lt;https://doi.org/10.1016/j.jeconom.2020.12.001&gt;, &lt;https://arxiv.org/abs/1803.09015&gt; 
+
+
+Overall summary of ATT's based on group/cohort aggregation:  
+    ATT    Std. Error     [ 95%  Conf. Int.]  
+ 0.2861        0.0354     0.2166      0.3555 *
+
+
+Group Effects:
+ Group Estimate Std. Error [95% Simult.  Conf. Band]  
+     2   0.3963     0.0335        0.3261      0.4664 *
+     3   0.3412     0.0351        0.2679      0.4146 *
+     4   0.2429     0.0745        0.0870      0.3988 *
+     5   0.1567     0.0694        0.0115      0.3019 *
+---
+Signif. codes: `*' confidence band does not cover 0
+
+Control Group:  Not Yet Treated,  Anticipation Periods:  0
+Estimation Method:  Doubly Robust</code></pre>
+</div>
+</div>
+<p>Overall ATT: 0.2861*, [0.2133, 0.3589], tüm grup etkilerinin ağırlıklı ortalaması.</p>
+<p><strong>Group = 2:</strong> ATT = 0.3963*, [0.3289, 0.4636]</p>
+<p>En yüksek etki (yaklaşık 0.40 birim), erken kohort avantajı.</p>
+<p><strong>Group = 3:</strong> ATT = 0.3412*, [0.2711, 0.4114]</p>
+<p>İkinci en yüksek etki (0.34 birim), erken ama 2’den sonra.</p>
+<p><strong>Group = 4:</strong> ATT = 0.2429*, [0.0945, 0.3914]</p>
+<p>Orta seviye etki (0.24 birim), daha geç kohort.</p>
+<p><strong>Group = 5:</strong> ATT = 0.1567*, [0.0022, 0.3113]</p>
+<p>En düşük etki (0.16 birim), sınırda anlamlı, geç kohort.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Group etkileri görselleştir</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggdid</span>(agg_group_nyt)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Grafik Yorumu</strong></p>
+<p>X-ekseninde ATT (0’dan 0.5’e), Y-ekseninde Group (2’den 5’e). Noktalar tahmini etkileri, yanındaki çizgiler %95 güven aralıklarını gösterir. Etki, 2’den 5’e azalıyor; güven aralıkları 5’te daha geniş.</p>
+<p>Anlamı</p>
+<p>Heterojenlik: Erken kohortlar (G=2, 0.3963) geç kohortlara (G=5, 0.1567) göre daha fazla fayda görüyor. Zamanlama önemli.</p>
+</section>
+</section>
+</section>
+<section id="references" class="level1">
+
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-inbook" class="csl-entry" role="listitem">
+Angrist, J., &amp; Pischke, J.-S. (2009). Mostly harmless econometrics: An empiricist’s companion. In <em>Mostly Harmless Econometrics: An Empiricist’s Companion</em>.
+</div>
+<div id="ref-ASHENFELTER" class="csl-entry" role="listitem">
+Ashenfelter, O. (1978). Estimating the effect of training programs on earnings. In <em>The Review of Economics and Statistics</em> (1; Vol. 60, pp. 47–57). The MIT Press. <a href="http://www.jstor.org/stable/1924332">http://www.jstor.org/stable/1924332</a>
+</div>
+<div id="ref-ASHENFELTERCARD" class="csl-entry" role="listitem">
+Ashenfelter, O., &amp; Card, D. (1984). <em>Using the longitudinal structure of earnings to estimate the effect of training programs</em> (Working Paper 1489). National Bureau of Economic Research. <a href="https://doi.org/10.3386/w1489">https://doi.org/10.3386/w1489</a>
+</div>
+<div id="ref-CALLAWAY2021200" class="csl-entry" role="listitem">
+Callaway, B., &amp; Sant’Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. In <em>Journal of Econometrics</em> (2; Vol. 225, pp. 200–230). https://doi.org/<a href="https://doi.org/10.1016/j.jeconom.2020.12.001">https://doi.org/10.1016/j.jeconom.2020.12.001</a>
+</div>
+<div id="ref-DAMODAR" class="csl-entry" role="listitem">
+Damodar N. Guajarati, D. C. P. (2009). <em>Basic econometrics</em>. McGraw-Hill/Irwin. <a href="https://www.cbpbu.ac.in/userfiles/file/2020/STUDY_MAT/ECO/1.pdf">https://www.cbpbu.ac.in/userfiles/file/2020/STUDY_MAT/ECO/1.pdf</a>
+</div>
+<div id="ref-JACOBSON" class="csl-entry" role="listitem">
+Jacobson, L. S., LaLonde, R. J., &amp; Sullivan, D. G. (1993). Earnings losses of displaced workers. In <em>The American Economic Review</em> (4; Vol. 83, pp. 685–709). American Economic Association. <a href="http://www.jstor.org/stable/2117574">http://www.jstor.org/stable/2117574</a>
+</div>
+<div id="ref-RİOS" class="csl-entry" role="listitem">
+Rios-Avila, F., Sant’Anna, P. H. C., &amp; Callaway, B. (2021). <em>CSDID: Stata module for the estimation of difference-in-difference models with multiple time periods</em> (S458976). Statistical Software Components, Boston College Department of Economics. <a href="https://doi.org/None">https://doi.org/None</a>
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

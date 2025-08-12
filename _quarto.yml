@@ -1,0 +1,7 @@
+project:
+  title: "MultipleTimePeriods"
+  type: website
+  output-dir: docs
+
+editor: visual
+
